@@ -28,9 +28,9 @@ São 12 fases, entre as formas e as bandeiras. As linhas são limitadas: só dá
 - Ao montar, a caneta faz só a primeira volta. **Rodar** faz todas e mostra a contagem.
 - Um `for` não entra em outro `for`.
 
-## Bandeiras da América do Sul
+## Bandeiras
 
-São 12, do Peru ao Brasil. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
+São 24: 12 da América do Sul, do Peru ao Brasil, e 12 da Europa, da Polônia ao Reino Unido. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
 
 - O `goto` abre um mapa: toque no ponto e veja o par (x, y).
 - O jogo confere o que se vê no papel. Risco fora do lugar pede `pu`.
@@ -45,7 +45,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `index.html`: o jogo inteiro. Precisa de internet para carregar o three.js e as letras.
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
-- `testes/bandeiras.py`: roda o código das 12 bandeiras no `turtle` e compara as cores na tela.
+- `testes/bandeiras.py`: roda o código das 24 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 

@@ -4,7 +4,7 @@ const ok=(c,t)=>{n++;if(!c){bad++;console.log('FALHOU',t)}};
 const telas=[['celular',390,740,1],['pequeno',360,600,1],['alto',412,860,1],['deitado',760,360,1],['tablet',820,1100,1],['tabletdeitado',1100,760,1],['computador',1366,720,0]];
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const abre=async o=>{const c=await b.newContext(o),p=await c.newPage();p.on('pageerror',e=>ok(0,e.message));await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(process.env.THREE),contentType:'application/javascript'}));await p.route(/fonts\./,r=>r.abort());await p.addInitScript(()=>{addEventListener('DOMContentLoaded',()=>{__jogo.C3.leve.on=true})});await p.goto(URL);return[c,p]};
-if(!so||so==='contas'){const[,p]=await abre({});const r=await p.evaluate(()=>{const J=__jogo,e=[],R=J.FASES.slice(24),C=[],v=(f,P)=>J.confere(J.simula(P).segs,f.alvo).ok;
+if(!so||so==='contas'){const[,p]=await abre({});const r=await p.evaluate(()=>{const J=__jogo,e=[],R=J.FASES.slice(24,36),C=[],v=(f,P)=>J.confere(J.simula(P).segs,f.alvo).ok;
   R.forEach((f,i)=>{const s=f.sol;if(!v(f,s))e.push(f.n+': solução recusada');if(J.nl(s)>f.mx)e.push(f.n+': solução não cabe');if(s.some(b=>b.c!=='fim'&&!f.b.includes(b.c)))e.push(f.n+': bloco fora da paleta');
     // sem for, tirando giros finais, não pode caber no limite
     const lon=J.plano(s).e;let m=lon.length;while(m&&v(f,lon.slice(0,m-1)))m--;if(m<=f.mx)e.push(`${f.n}: cabe sem for (${m} linhas)`);
