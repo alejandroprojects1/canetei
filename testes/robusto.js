@@ -1,4 +1,4 @@
-// node robusto.js [pasta de saída] [memoria|rede|grafico|macaco [semente]]. O jogo tem de abrir e seguir em situações ruins.
+// node robusto.js [pasta de saída] [memoria|rede|grafico|leveza|macaco [semente]]. O jogo tem de abrir e seguir em situações ruins.
 const {chromium}=require('playwright'),path=require('path');let bad=0,n=0;const URL='file://'+path.resolve(__dirname,'../index.html'),so=process.argv[3];
 const ok=(c,t)=>{n++;if(!c){bad++;console.log('FALHOU',t)}};
 const LL=['{"est":null}','{"est":{"0":9,"1":"x","999":3}}','{"num":null}','{"num":{"fd":"a"}}','{"prog":null}','{"prog":{"0":[{"c":"zz","n":1}]}}','{"prog":{"0":[null]}}','{"feitas":{"12":[5]}}','{"feitas":3}','{"livre":{"partes":[null]}}','[]','x'];
@@ -42,4 +42,12 @@ if(!so||so==='macaco'){const sem=+process.argv[4]||1,T=[[390,740],[740,390],[110
    if(S.tela==='jogo'){let a=0;for(const b of S.p){if(b.c==='for'){if(a)e.push('for dentro de for');a=1}if(b.c==='fim'){if(!a)e.push('fim solto');a=0}}if(a)e.push('for aberto');if(!J.FASES[S.f].quiz&&J.nl(S.p)>J.mx())e.push('linhas demais');if(/undefined|NaN|null/.test(J.texto()+document.getElementById('dica').textContent+document.getElementById('nome').textContent))e.push('texto')}return e});
   ok(!m.length,`macaco ${sem}: ${m} depois de ${log.slice(-8).join(' | ')}`)}catch(e){if(!/Timeout|detached|closed|destroyed/.test(e.message))ok(0,e.message)}}
  console.log(k,'ações');await c.close()}
+// leveza: o que não precisa trabalhar fica parado, e nada pesado carrega antes da hora
+if(!so||so==='leveza'){const vis=[],conta=p=>{p.on('request',r=>vis.push(r.url().split('/').pop()));return p.addInitScript(()=>{window.gl=0;window.fo=0;for(const m of['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){const K=WebGL2RenderingContext.prototype,o=K[m];K[m]=function(...a){gl++;return o.apply(this,a)}}const d=HTMLCanvasElement.prototype.toDataURL;HTMLCanvasElement.prototype.toDataURL=function(...a){fo++;return d.apply(this,a)}})};
+ const pronto=(p,q)=>p.waitForFunction(q=>[...document.querySelectorAll(q)].every(x=>x.style.backgroundImage.includes('webp')),q,{timeout:9000}).then(()=>1,()=>0),parado=async(p,ms)=>{for(let t=0,a=-1;t<ms;t+=1000){const g=await p.evaluate(()=>gl);if(g===a)return true;a=g;await p.waitForTimeout(1000)}return false};
+ const[c,p]=await abre({},conta);ok(await pronto(p,'.leque .foto'),'miniaturas da capa');ok(!vis.includes('brasoes.js'),'brasões antes da hora');ok(await parado(p,45000),'a capa descansa');
+ for(const[k,g]of await p.evaluate(()=>__jogo.MUNDOS.flatMap((m,k)=>m.g.map(g=>[k,g])))){await p.evaluate(([k,g])=>__jogo.vaiMundo(k,g),[k,g]);ok(await pronto(p,'#grade .foto'),'miniaturas do grupo '+g)}
+ ok(await p.evaluate(()=>fo)===0,'miniatura fotografada na hora');ok(vis.includes('brasoes.js'),'brasões com as bandeiras');
+ await p.evaluate(()=>__jogo.abre(4));ok(await parado(p,20000),'fase parada não redesenha');const g0=await p.evaluate(()=>gl);await p.evaluate(()=>__jogo.poe('fd'));await p.waitForTimeout(800);ok(await p.evaluate(()=>gl)>g0,'a fase acorda ao pôr um bloco');await c.close();
+ const[c2,p2]=await abre({},p=>p.route(/webp$/,r=>r.abort()));await p2.evaluate(()=>__jogo.vaiMundo(0));ok(await p2.waitForFunction(()=>[...document.querySelectorAll('#grade .foto')].every(x=>x.style.backgroundImage.startsWith('url("data')),null,{timeout:20000}).then(()=>1,()=>0),'sem as folhas, o jogo fotografa');await c2.close()}
 await b.close();console.log('robusto',so||'tudo',n-bad,'de',n);process.exit(bad?1:0)})();

@@ -74,3 +74,13 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
+
+## Miniaturas
+
+Os desenhos dos cartões ficam prontos em `partes/*.webp`, uma folha por grupo, para o jogo abrir rápido. Se mudar ou criar uma fase, refaça as folhas:
+
+```
+mkdir -p /tmp/mini
+node testes/miniaturas.js /tmp/mini
+python3 testes/miniaturas.py /tmp/mini
+```
