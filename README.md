@@ -11,7 +11,7 @@ Nas bandeiras entram `t.goto(x, y)`, `t.home()`, `t.pu()`, `t.pd()`, `t.color()`
 
 ## Como jogar
 
-1. Escolha uma das 12 fases, da linha à estrela.
+1. Escolha um mundo: **Formas**, **Repetição** ou **Bandeiras**. Nas bandeiras, escolha também o continente. Depois, escolha a fase.
 2. Arraste os blocos para a área de código, à direita. Tocar no bloco também coloca.
 3. A caneta risca na hora. Toque num bloco do programa para mudar o número, repetir ou tirar.
 4. Traço fora do desenho fica vermelho, e a linha com problema é marcada.
@@ -56,6 +56,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `testes/bandeiras.py`: roda o código das 60 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
 - `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
+- `testes/mundos.js`: a abertura, os mundos, os continentes e o caminho de volta.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
