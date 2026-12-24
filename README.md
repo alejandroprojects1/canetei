@@ -11,7 +11,7 @@ Nas bandeiras entram `t.goto(x, y)`, `t.home()`, `t.pu()`, `t.pd()`, `t.color()`
 
 ## Como jogar
 
-1. Escolha um mundo: **Formas**, **Repetição** ou **Bandeiras**. Nas bandeiras, escolha também o continente. Depois, escolha a fase.
+1. Escolha um mundo: **Formas**, **Repetição**, **Adivinhe** ou **Bandeiras**. Nas bandeiras, escolha também o continente. Depois, escolha a fase.
 2. Arraste os blocos para a área de código, à direita. Tocar no bloco também coloca.
 3. A caneta risca na hora. Toque num bloco do programa para mudar o número, repetir ou tirar.
 4. Traço fora do desenho fica vermelho, e a linha com problema é marcada.
@@ -22,11 +22,21 @@ O jogo confere o desenho, não o código: qualquer caminho certo vale. Usar pouc
 
 ## Repetição com `for`
 
-São 12 fases, entre as formas e as bandeiras. As linhas são limitadas: só dá para resolver repetindo.
+São 12 fases, depois das formas. As linhas são limitadas: só dá para resolver repetindo.
 
 - O bloco `for` abraça as linhas até o seu pé. Arraste o pé para mudar o que repete.
 - Ao montar, a caneta faz só a primeira volta. **Rodar** faz todas e mostra a contagem.
 - Um `for` não entra em outro `for`.
+
+## Adivinhe
+
+São 12 fases com 3 perguntas cada, para ler o código antes de rodar.
+
+- **Qual código faz este desenho?** Escolha entre 3 códigos.
+- **Qual desenho este código faz?** Escolha entre 4 desenhos.
+- Depois da escolha, a caneta roda o código linha por linha. No erro, dá para ver onde o traço sai do desenho.
+- Cada acerto na primeira tentativa vale uma estrela. Quem termina ganha pelo menos uma.
+- A ordem das opções muda a cada vez. As letras A, B, C e D ajudam a votar em turma.
 
 ## Modo livre
 
@@ -55,6 +65,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
 - `testes/bandeiras.py`: roda o código das 84 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
+- `testes/adivinhe.js`: as 36 perguntas. Gera `adivinhe.json`, que o `contas.py` também confere.
 - `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
 - `testes/mundos.js`: a abertura, os mundos, os continentes e o caminho de volta.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
