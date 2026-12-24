@@ -9,5 +9,5 @@ for n,L in G.items():
     for c,F in sorted(L.items()):
         for k,f in enumerate(F):
             i=Image.open(f);assert i.size==(300,268),i.size;o.paste(i,(k%4*300,(k//4+int(c)*r)*268))
-    o.save(D+n+'.webp',quality=82,method=6,alpha_quality=80);tot+=os.path.getsize(D+n+'.webp')
+    o.save(D+n+'.webp',quality=74,method=6,alpha_quality=88);tot+=os.path.getsize(D+n+'.webp')
 print(len(G),tot//1024,'KB')
