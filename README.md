@@ -38,7 +38,7 @@ Folha em branco, todos os blocos e 12 cores.
 
 ## Bandeiras
 
-São 60, com 12 em cada grupo: América do Sul, Europa, Ásia, Oriente Médio e Oceania. Kuwait, Catar e Emirados Árabes estão na Ásia. Fiji e Tuvalu ficaram fora da Oceania. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
+São 84: 24 da África, em duas partes, e 12 de cada um dos outros grupos: América do Sul, Europa, Ásia, Oriente Médio e Oceania. Kuwait, Catar e Emirados Árabes estão na Ásia. Fiji e Tuvalu ficaram fora da Oceania. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
 
 - O `goto` abre um mapa: toque no ponto e veja o par (x, y).
 - O jogo confere o que se vê no papel. Risco fora do lugar pede `pu`.
@@ -53,7 +53,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `index.html`: o jogo inteiro. Precisa de internet para carregar o three.js e as letras.
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
-- `testes/bandeiras.py`: roda o código das 60 bandeiras no `turtle` e compara as cores na tela.
+- `testes/bandeiras.py`: roda o código das 84 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
 - `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
 - `testes/mundos.js`: a abertura, os mundos, os continentes e o caminho de volta.
