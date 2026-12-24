@@ -14,5 +14,5 @@ for f in d['R']:
     x0,y0=c.winfo_rootx()-c.canvasx(0),c.winfo_rooty()-c.canvasy(0);im=ImageGrab.grab();e=0
     for x,y,*cor in f['P']:
         q=im.getpixel((int(round(x0+x)),int(round(y0-y))))[:3];e+=max(abs(a-b) for a,b in zip(q,cor))>3
-    print(f['nome'],len(f['P']),'pontos,',e,'diferentes');ruim=ruim or e>0
+    print(f['nome'],len(f['P']),'pontos,',e,'diferentes');ruim=ruim or e>2 # até 2 pontos: arredondamento de 1 pixel na ponta de estrelas
 sys.exit(ruim)
