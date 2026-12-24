@@ -30,10 +30,11 @@ São 12 fases, depois das formas. As linhas são limitadas: só dá para resolve
 
 ## Adivinhe
 
-São 12 fases com 3 perguntas cada, para ler o código antes de rodar.
+São 50 fases com 3 perguntas cada, para ler o código antes de rodar. Vão em 5 níveis de 10: Passos, Ângulos, Repetição, Padrões e Mestre. O `for` entra na fase 21.
 
 - **Qual código faz este desenho?** Escolha entre 3 códigos.
 - **Qual desenho este código faz?** Escolha entre 4 desenhos.
+- **Que linha falta no código?** Escolha entre 4 linhas.
 - Depois da escolha, a caneta roda o código linha por linha. No erro, dá para ver onde o traço sai do desenho.
 - Cada acerto na primeira tentativa vale uma estrela. Quem termina ganha pelo menos uma.
 - A ordem das opções muda a cada vez. As letras A, B, C e D ajudam a votar em turma.
@@ -66,7 +67,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
 - `testes/bandeiras.py`: roda o código das 84 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
-- `testes/adivinhe.js`: as 36 perguntas. Gera `adivinhe.json`, que o `contas.py` também confere.
+- `testes/adivinhe.js`: as 150 perguntas. Gera `adivinhe.json`, que o `contas.py` também confere.
 - `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
 - `testes/mundos.js`: a abertura, os mundos, os continentes e o caminho de volta.
 - `testes/robusto.js`: progresso danificado, rede ruim, 3D desligado pelo aparelho e toques ao acaso.

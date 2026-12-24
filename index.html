@@ -104,6 +104,7 @@ pre{margin:0 0 12px;background:#15171c;color:#eef0f4;border-radius:20px;padding:
 #jogo.quiz #paleta{grid-template-columns:repeat(4,1fr);gap:7px}#jogo.quiz:not(.qd4) #paleta{display:none}#jogo.quiz #paleta .qd{position:relative;display:block;height:auto;aspect-ratio:1;padding:0;border-radius:18px;background:var(--card);box-shadow:inset 0 0 0 2px var(--linha);cursor:pointer;max-height:none;overflow:hidden}.qd svg{width:100%;height:100%}.qg{stroke:var(--linha);opacity:.55;fill:none}.qt{stroke:var(--tq);fill:none;stroke-linecap:round;stroke-linejoin:round}.qp{fill:var(--card);stroke:var(--tinta)}
 .quiz #fim{top:auto;min-height:172px}
 @media(min-width:860px),(max-height:520px) and (min-width:600px){#jogo.quiz{grid-template-columns:minmax(0,1fr) clamp(320px,34vw,420px)}}@media(min-width:860px) and (min-height:640px){#jogo.quiz.qd4 #paleta{grid-template-columns:repeat(2,1fr);gap:10px}#jogo.quiz #paleta .qd{aspect-ratio:1.45}}@media(max-height:520px) and (min-width:600px){#jogo.quiz #paleta .qd{aspect-ratio:1.65}.quiz #fim{min-height:150px}.quiz #qseg{min-height:40px;font-size:15px}#jogo.quiz{grid-template-columns:minmax(0,1fr) 54vw}}@media(min-width:760px) and (max-width:1149px){#mundos{grid-template-columns:repeat(2,1fr)!important}}@media(min-width:1150px){#mundos{grid-template-columns:repeat(4,1fr)!important}}
+#jogo.quiz #paleta .qn{height:54px;aspect-ratio:auto;color:#fff;font:700 clamp(12px,3.4vw,16px)/1 var(--mono);letter-spacing:-.04em;background:linear-gradient(#ffffff2b,#fff0 55%),var(--c);border-radius:16px;display:grid;place-items:center;padding:0;box-shadow:inset 0 -3px 0 #0002;cursor:pointer}#jogo.quiz #paleta .qn.x{box-shadow:inset 0 0 0 3px var(--erro)}#jogo.quiz #paleta .qn.sel{box-shadow:0 0 0 3px var(--azul)}#jogo.quiz #paleta .qn.ok{box-shadow:0 0 0 3px #12a150}.ql.fal{outline:2px dashed var(--tinta);outline-offset:-1px}.ql.fal.vazia{background:var(--card);color:var(--tinta)}@media(min-width:860px) and (min-height:640px){#jogo.quiz.qd4 #paleta:has(.qn){grid-template-columns:repeat(2,1fr)}}@media(max-height:520px) and (min-width:600px){#jogo.quiz #paleta .qn{height:44px}}
 </style>
 </head><body>
 <main id="ini">
@@ -111,7 +112,7 @@ pre{margin:0 0 12px;background:#15171c;color:#eef0f4;border-radius:20px;padding:
     <h1>Arraste o código.<br>Solte a caneta.</h1><div id="acoes"><button id="jogar" class="pil azul">Jogar</button><button id="livre" class="pil">Modo livre</button></div></section>
   <section id="lista"><div><header><h2>Escolha o mundo</h2></header><div id="mundos"></div></div></section>
 </main>
-<main id="mundo" hidden><div><header><button class="bola" id="sai" aria-label="Voltar aos mundos"></button><h2 id="mnome" tabindex="-1"></h2><span id="mtot"></span></header><nav id="conts" aria-label="Continentes"></nav><div id="grade" class="gr"></div><p class="nota" id="mnota"></p></div></main>
+<main id="mundo" hidden><div><header><button class="bola" id="sai" aria-label="Voltar aos mundos"></button><h2 id="mnome" tabindex="-1"></h2><span id="mtot"></span></header><nav id="conts" aria-label="Grupos de fases"></nav><div id="grade" class="gr"></div><p class="nota" id="mnota"></p></div></main>
 <main id="jogo" hidden>
   <header id="topo"><button class="bola" id="voltar" aria-label="Voltar ao mundo"></button><h2 id="nome"></h2><div id="trilho" aria-hidden="true"></div><button class="bola" id="som"></button></header>
   <section id="plano"><svg id="sobre" aria-hidden="true"></svg><div id="dica" role="status"></div><canvas id="meta" role="img" hidden></canvas><div id="pos"></div></section>
@@ -476,8 +477,8 @@ const pyB=b=>`t.${b.c}(${b.c==='goto'?b.n.join(', '):b.n??''})`;
 function textoB(){const f=F(),T=f.livre?tudoLivre():[...S.tudo,...(S.tudo.length<f.p.length?[S.p]:[])],cs=[...new Set(T.flat().filter(b=>b.c==='color').map(b=>b.n))];
   return['import turtle','',...cs.map(c=>`${c} = "${f.k[c]}"`),'','turtle.setup(1000, 700)','t = turtle.Turtle()',...(f.livre?['t.pensize(2)']:[]),...T.flatMap((p,k)=>[...(k?['','t.pu()','t.home()','t.pd()']:['']),...linhasPy(p,pyB)]),'','t.hideturtle()',...(f.e?[`# ${f.e[5]}: só no jogo`]:[]),'turtle.done()',''].join('\n')}
 
-/* ---------- adivinhe: ler o código e prever o desenho. t:'c' mostra o desenho e pede o código; t:'d' mostra o código e pede o desenho ---------- */
-const PERGUNTA={c:'Qual código faz este desenho?',d:'Qual desenho este código faz?'},QUIZ=[
+/* ---------- adivinhe: ler o código e prever o desenho. t:'c' mostra o desenho e pede o código; t:'d' mostra o código e pede o desenho; t:'n' tira uma linha do código, o '?' ---------- */
+const PERGUNTA={c:'Qual código faz este desenho?',d:'Qual desenho este código faz?',n:'Que linha falta no código?'},QUIZ=[
  {n:'Primeiros traços',q:[
   {t:'d',s:'fd100',x:['fd50','bk100','lt90 fd100'],d:'A caneta começa olhando para a direita. <code>fd</code> anda para a frente.'},
   {t:'c',s:'fd150',x:['fd50','bk150'],d:'O número diz o tamanho do traço.'},
@@ -502,6 +503,62 @@ const PERGUNTA={c:'Qual código faz este desenho?',d:'Qual desenho este código 
   {t:'c',s:'fd100 rt120 fd100 rt120 fd100',x:['fd100 lt120 fd100 lt120 fd100','fd100 rt60 fd100 rt60 fd100'],d:'Giros de 120° à direita: o triângulo fica para baixo.'},
   {t:'d',s:'lt60 fd100 rt120 fd100',x:['rt60 fd100 lt120 fd100','lt60 fd100 rt60 fd100','fd100 lt120 fd100'],d:'Sobe inclinado, vira bastante e desce.'},
   {t:'c',s:'rt60 fd100 lt120 fd100',x:['lt60 fd100 rt120 fd100','rt60 fd100 lt60 fd100'],d:'Primeiro desce, depois sobe. É a letra V.'}]},
+ {n:'Vai e vem',q:[
+  {t:'d',s:'fd100 bk50 lt90 fd50',x:['fd100 lt90 fd50','fd50 lt90 fd50','fd100 bk50 rt90 fd50'],d:'Vai 100, volta 50 e sobe. O traço sai do meio.'},
+  {t:'n',s:'fd100 ? lt90 fd50',x:['bk100','bk50','fd50','rt90'],d:'Para subir do início, a caneta volta os 100.'},
+  {t:'c',s:'lt90 fd100 bk50 rt90 fd50',x:['lt90 fd100 rt90 fd50','lt90 fd50 rt90 fd100'],d:'Volta 50: o segundo traço sai do meio do primeiro.'}]},
+ {n:'Mais letras',q:[
+  {t:'d',s:'lt90 fd100 rt90 fd50 bk50 rt90 fd50 lt90 fd50',x:['lt90 fd100 rt90 fd50 rt90 fd50 lt90 fd50','lt90 fd100 rt90 fd50 bk50 rt90 fd100 lt90 fd50','rt90 fd100 lt90 fd50 bk50 lt90 fd50 rt90 fd50'],d:'Um traço em cima e outro no meio. É a letra F.'},
+  {t:'c',s:'fd100 rt135 fd140 lt135 fd100',x:['fd100 lt135 fd140 rt135 fd100','fd100 rt90 fd140 lt90 fd100'],d:'Giro de 135°: desce na diagonal. É a letra Z.'},
+  {t:'n',s:'lt90 fd100 bk100 ? fd50',x:['rt90','lt90','bk50','rt45'],d:'A caneta olhava para cima. <code>rt90</code> aponta para a direita: letra L.'}]},
+ {n:'Caixas',q:[
+  {t:'d',s:'fd100 lt90 fd50 lt90 fd100',x:['fd50 lt90 fd100 lt90 fd50','fd100 rt90 fd50 rt90 fd100','fd100 lt90 fd100 lt90 fd50'],d:'Vai 100, sobe 50 e volta 100. Falta só o lado esquerdo.'},
+  {t:'n',s:'fd100 lt90 fd50 lt90 fd100 lt90 ?',x:['fd50','fd100','bk50','lt90'],d:'A altura é 50. Esse lado fecha o retângulo.'},
+  {t:'c',s:'bk100 lt90 fd50 rt90 fd100 rt90 fd50',x:['fd100 lt90 fd50 lt90 fd100 lt90 fd50','bk100 rt90 fd50 lt90 fd100 lt90 fd50'],d:'Com <code>bk</code>, a caixa fica à esquerda do início.'}]},
+ {n:'Caminhos',q:[
+  {t:'d',s:'fd50 lt90 fd100 rt90 fd50',x:['fd50 rt90 fd100 lt90 fd50','fd50 lt90 fd100 lt90 fd50','fd100 lt90 fd50 rt90 fd50'],d:'Vira à esquerda, sobe, vira à direita e segue.'},
+  {t:'c',s:'fd100 lt90 fd100 lt90 fd50 lt90 fd50',x:['fd100 lt90 fd50 lt90 fd50 lt90 fd50','fd50 lt90 fd50 lt90 fd100 lt90 fd100'],d:'Os traços diminuem: 100, 100, 50, 50.'},
+  {t:'n',s:'fd50 lt90 fd50 ? fd50 lt90 fd50',x:['rt90','lt90','lt45','bk50'],d:'Para a escada seguir, a caneta vira à direita.'}]},
+ {n:'Abre e fecha',q:[
+  {t:'d',s:'fd100 lt45 fd100',x:['fd100 lt135 fd100','fd100 rt45 fd100','fd100 lt90 fd100'],d:'45° é metade de 90°: a caneta vira só um pouco.'},
+  {t:'c',s:'fd100 lt150 fd100',x:['fd100 lt30 fd100','fd100 rt150 fd100'],d:'150° é quase meia-volta. A ponta fica fina.'},
+  {t:'n',s:'fd100 ? fd100',x:['lt120','lt60','lt90','rt120'],d:'Quanto maior o giro, mais a caneta volta. Aqui são 120°.'}]},
+ {n:'Meia-volta',q:[
+  {t:'d',s:'fd50 lt180 fd100',x:['fd50 lt90 fd100','fd50 fd100','fd100 lt180 fd50'],d:'180° é meia-volta: volta pelo traço e passa do início.'},
+  {t:'n',s:'lt90 fd100 ? fd100 lt90 fd50',x:['lt180','lt90','rt90','bk100'],d:'Com meia-volta, ela desce pelo mesmo traço e sai pela base.'},
+  {t:'c',s:'fd100 lt180 fd50 rt90 fd50',x:['fd100 lt180 fd50 lt90 fd50','fd100 lt90 fd50 rt90 fd50'],d:'Depois da meia-volta, a direita da caneta aponta para cima.'}]},
+ {n:'Telhados',q:[
+  {t:'d',s:'lt45 fd100 rt90 fd100',x:['rt45 fd100 lt90 fd100','lt45 fd100 lt90 fd100','lt45 fd100 rt45 fd100'],d:'Sobe a 45°, gira 90° e desce a 45°.'},
+  {t:'n',s:'lt60 fd100 ? fd100',x:['rt120','rt60','rt90','lt120'],d:'Subiu a 60°. Para descer igual, gira 60 + 60 = 120.'},
+  {t:'c',s:'lt30 fd100 rt60 fd100',x:['lt60 fd100 rt120 fd100','lt30 fd100 rt30 fd100'],d:'Giros menores, telhado mais baixo.'}]},
+ {n:'Zigue-zague',q:[
+  {t:'d',s:'lt60 fd50 rt120 fd50 lt120 fd50 rt120 fd50',x:['rt60 fd50 lt120 fd50 rt120 fd50 lt120 fd50','lt60 fd50 rt60 fd50 lt60 fd50 rt60 fd50','lt45 fd50 rt90 fd50'],d:'Sobe, desce, sobe, desce: duas pontas.'},
+  {t:'n',s:'rt45 fd70 lt90 fd70 ? fd70',x:['rt90','lt90','rt45','lt45'],d:'Para descer de novo, gira 90° à direita.'},
+  {t:'c',s:'lt45 fd70 rt90 fd70 lt90 fd70',x:['rt45 fd70 lt90 fd70 rt90 fd70','lt45 fd70 rt45 fd70 lt45 fd70'],d:'Começa subindo: o primeiro giro é à esquerda.'}]},
+ {n:'Triângulos',q:[
+  {t:'n',s:'fd100 lt120 fd100 ? fd100',x:['lt120','lt60','rt120','lt90'],d:'No triângulo de lados iguais, os giros também são iguais.'},
+  {t:'d',s:'lt60 fd100 rt120 fd100 rt120 fd100',x:['rt60 fd100 lt120 fd100 lt120 fd100','lt60 fd100 rt120 fd100','lt60 fd100 rt60 fd100 rt60 fd100'],d:'Sobe, desce e volta pela base.'},
+  {t:'c',s:'fd100 lt90 fd100 lt135 fd140',x:['fd100 lt90 fd100 lt90 fd140','fd100 lt135 fd140 lt135 fd100'],d:'Um canto reto à direita e uma diagonal de 140.'}]},
+ {n:'Inclinados',q:[
+  {t:'d',s:'fd100 lt45 fd70 lt135 fd100 lt45 fd70',x:['fd100 lt135 fd70 lt45 fd100 lt135 fd70','fd100 lt90 fd70 lt90 fd100 lt90 fd70','fd70 lt45 fd100 lt135 fd70 lt45 fd100'],d:'Base de 100 e lados a 45°: um paralelogramo.'},
+  {t:'n',s:'lt45 fd100 rt90 fd100 ? fd100 rt90 fd100',x:['rt90','lt90','rt45','rt135'],d:'Quadrado girado continua com 4 cantos de 90°.'},
+  {t:'c',s:'fd150 lt120 fd50 lt60 fd100 lt60 fd50',x:['fd100 lt60 fd50 lt120 fd150 lt120 fd50','fd150 lt90 fd50 lt90 fd100 lt90 fd50'],d:'Base de 150 e topo de 100: é um trapézio.'}]},
+ {n:'Setas',q:[
+  {t:'d',s:'fd100 lt150 fd50',x:['fd100 rt150 fd50','fd100 lt30 fd50','fd100 lt90 fd50'],d:'Com 150°, o traço volta para trás, por cima.'},
+  {t:'c',s:'fd100 lt150 fd50 bk50 lt60 fd50',x:['fd100 lt30 fd50 bk50 rt60 fd50','fd100 lt90 fd50 bk50 lt180 fd50'],d:'Dois traços voltando para trás: uma seta.'},
+  {t:'n',s:'lt90 fd100 ? fd50 bk50 lt60 fd50',x:['lt150','lt30','lt90','rt150'],d:'150° faz a ponta voltar. A seta olha para cima.'}]},
+ {n:'Do mesmo ponto',q:[
+  {t:'d',s:'fd100 bk100 lt90 fd100',x:['fd100 lt90 fd100','fd100 bk50 lt90 fd100','fd100 bk100 rt90 fd100'],d:'Volta ao início antes de subir: os dois saem do mesmo ponto.'},
+  {t:'n',s:'fd80 bk80 ? fd80 bk80 lt120 fd80',x:['lt120','lt60','lt90','rt120'],d:'3 raios iguais dividem 360° em partes de 120°.'},
+  {t:'c',s:'fd100 bk100 lt45 fd100 bk100 lt45 fd100',x:['fd100 bk100 lt90 fd100 bk100 lt90 fd100','fd100 lt45 fd100 lt45 fd100'],d:'Volta ao centro e gira 45° a cada raio.'}]},
+ {n:'Pela metade',q:[
+  {t:'c',s:'fd60 lt60 fd60 lt60 fd60 lt60 fd60',x:['fd60 lt45 fd60 lt45 fd60 lt45 fd60','fd60 lt60 fd60 lt60 fd60'],d:'4 lados com giros de 60°. Faltam 2 para o hexágono.'},
+  {t:'d',s:'fd70 lt72 fd70 lt72 fd70',x:['fd70 lt72 fd70','fd70 lt120 fd70 lt120 fd70','fd70 rt72 fd70 rt72 fd70'],d:'São 3 dos 5 lados de um pentágono.'},
+  {t:'n',s:'fd50 lt45 fd50 lt45 fd50 ? fd50',x:['lt45','rt45','lt90','lt60'],d:'O giro se repete: sempre 45°.'}]},
+ {n:'Casas',q:[
+  {t:'n',s:'fd100 lt90 fd100 ? fd100 lt120 fd100 lt30 fd100',x:['lt30','lt60','rt30','lt90'],d:'O telhado começa com um giro pequeno, de 30°.'},
+  {t:'d',s:'lt90 fd100 rt45 fd70 rt90 fd70 rt45 fd100',x:['lt90 fd100 rt90 fd100 rt90 fd100','rt90 fd100 lt45 fd70 lt90 fd70 lt45 fd100','lt90 fd100 rt30 fd70 rt120 fd70 rt30 fd100'],d:'Duas paredes e um telhado com canto de 90°. Faltou o chão.'},
+  {t:'c',s:'lt90 fd100 rt60 fd100',x:['lt90 fd100 rt120 fd100','lt90 fd100 rt30 fd100'],d:'Girou 60° à direita: continua subindo, mais deitado.'}]},
  {n:'Tudo de novo',q:[
   {t:'d',s:'[4 fd100 lt90 ]',x:['[4 fd100 rt90 ]','fd100 lt90 fd100','[3 fd100 lt90 ]'],d:'Andar e girar, 4 vezes: um quadrado.'},
   {t:'c',s:'[3 fd100 lt120 ]',x:['[4 fd100 lt90 ]','[3 fd100 lt60 ]'],d:'3 lados e giros de 120°. Confira: 3 × 120 = 360.'},
@@ -518,54 +575,153 @@ const PERGUNTA={c:'Qual código faz este desenho?',d:'Qual desenho este código 
   {t:'d',s:'[4 fd80 bk80 rt90 ]',x:['[4 fd80 rt90 ]','[8 fd80 bk80 rt45 ]','[3 fd80 bk80 rt120 ]'],d:'Com <code>bk</code>, a caneta volta ao centro antes de girar.'},
   {t:'c',s:'[8 fd80 bk80 rt45 ]',x:['[8 fd80 rt45 ]','[4 fd80 bk80 rt45 ]'],d:'São 8 raios. Com 4 voltas de 45°, só sai metade.'},
   {t:'d',s:'[3 fd80 bk80 lt120 ]',x:['[3 fd80 lt120 ]','[6 fd80 bk80 lt60 ]','[4 fd80 bk80 lt90 ]'],d:'3 voltas, 3 raios, com 120° entre eles.'}]},
+ {n:'Que número é?',q:[
+  {t:'n',s:'[? fd60 lt60 ]',x:['[6','[3','[5','[4'],d:'São 6 lados: repete 6 vezes.'},
+  {t:'n',s:'[3 fd100 ? ]',x:['lt120','lt60','lt90','rt120'],d:'360 ÷ 3 = 120.'},
+  {t:'n',s:'[4 ? lt90 ]',x:['fd100','fd50','fd150','bk100'],d:'O lado mede 100. Veja no plano.'}]},
+ {n:'Escadaria',q:[
+  {t:'d',s:'[4 fd40 lt90 fd40 rt90 ]',x:['[4 fd40 rt90 fd40 lt90 ]','[2 fd40 lt90 fd40 rt90 ]','[4 fd40 lt90 ]'],d:'4 voltas, 4 degraus subindo.'},
+  {t:'c',s:'[3 lt90 fd50 rt90 fd50 ]',x:['[3 fd50 lt90 fd50 rt90 ]','[3 rt90 fd50 lt90 fd50 ]'],d:'Cada degrau sobe primeiro e anda depois.'},
+  {t:'n',s:'[3 fd50 lt90 fd50 ? ]',x:['rt90','lt90','rt45','lt45'],d:'O segundo giro desfaz o primeiro, e a escada continua.'}]},
+ {n:'Serra e muro',q:[
+  {t:'d',s:'[3 lt60 fd50 rt120 fd50 lt60 ]',x:['[3 rt60 fd50 lt120 fd50 rt60 ]','[2 lt60 fd50 rt120 fd50 lt60 ]','[3 lt45 fd50 rt90 fd50 lt45 ]'],d:'3 voltas, 3 dentes a 60°.'},
+  {t:'d',s:'[3 lt90 fd40 rt90 fd40 rt90 fd40 lt90 fd40 ]',x:['[3 rt90 fd40 lt90 fd40 lt90 fd40 rt90 fd40 ]','[2 lt90 fd40 rt90 fd40 rt90 fd40 lt90 fd40 ]','[3 lt90 fd40 rt90 fd40 ]'],d:'Sobe, anda, desce, anda: um bloco por volta.'},
+  {t:'n',s:'[4 lt45 fd50 ? fd50 lt45 ]',x:['rt90','rt45','lt90','rt120'],d:'Sobe a 45° e desce a 45°: o giro é de 90°.'}]},
+ {n:'Cata-vento',q:[
+  {t:'d',s:'[4 fd100 bk50 lt90 ]',x:['[4 fd100 lt90 ]','[4 fd100 bk100 lt90 ]','[4 fd50 lt90 ]'],d:'Vai 100 e volta 50: sobra uma ponta em cada canto.'},
+  {t:'c',s:'[3 fd100 bk50 lt120 ]',x:['[3 fd100 lt120 ]','[3 fd100 bk100 lt120 ]'],d:'Volta 50 antes de girar: cada lado deixa uma ponta.'},
+  {t:'n',s:'[6 fd80 ? lt60 ]',x:['bk40','bk80','fd20','bk20'],d:'Vai 80 e volta 40: metade fica para fora.'}]},
+ {n:'Fecha ou não fecha?',q:[
+  {t:'c',s:'[5 fd70 lt60 ]',x:['[6 fd70 lt60 ]','[5 fd70 lt72 ]'],d:'5 × 60 = 300. Faltam 60° para fechar.'},
+  {t:'d',s:'[4 fd70 lt60 ]',x:['[4 fd70 lt90 ]','[6 fd70 lt60 ]','[3 fd70 lt60 ]'],d:'4 lados com giro de hexágono: fica aberto.'},
+  {t:'n',s:'[9 fd40 ? ]',x:['lt40','lt30','lt60','lt90'],d:'360 ÷ 9 = 40.'}]},
+ {n:'Duas repetições',q:[
+  {t:'d',s:'[2 fd50 lt90 ] [2 fd100 lt90 ]',x:['[4 fd50 lt90 ]','[2 fd100 lt90 ] [2 fd50 lt90 ]','[4 fd100 lt90 ]'],d:'Dois lados de 50, depois dois de 100. Não fecha.'},
+  {t:'c',s:'[4 fd50 lt90 ] [4 fd50 rt90 ]',x:['[4 fd50 lt90 ] [4 bk50 lt90 ]','[4 fd50 rt90 ] [4 fd100 rt90 ]'],d:'Um quadrado para cima e outro para baixo.'},
+  {t:'n',s:'[3 fd60 lt120 ] ? fd100',x:['rt90','lt90','rt45','bk50'],d:'Depois do triângulo, <code>rt90</code> aponta o cabo para baixo.'}]},
+ {n:'Mastros',q:[
+  {t:'d',s:'lt90 fd100 [3 fd50 rt120 ]',x:['[3 fd50 rt120 ] lt90 fd100','lt90 fd100 [4 fd50 rt90 ]','lt90 fd100 [3 fd50 lt120 ]'],d:'Primeiro o mastro, depois um triângulo à direita.'},
+  {t:'c',s:'lt90 fd100 rt90 [4 fd50 lt90 ]',x:['lt90 fd100 rt90 [4 fd50 rt90 ]','lt90 fd100 lt90 [4 fd50 rt90 ]'],d:'Com <code>lt</code>, o quadrado fica acima da ponta do mastro.'},
+  {t:'n',s:'[4 fd100 rt90 ] ? fd100 rt120 fd100',x:['lt60','rt60','lt90','lt120'],d:'O telhado sobe a 60°, como num triângulo.'}]},
+ {n:'Pirulitos',q:[
+  {t:'d',s:'rt90 fd100 bk100 lt90 [12 fd20 lt30 ]',x:['rt90 fd100 lt90 [12 fd20 lt30 ]','lt90 fd100 bk100 rt90 [12 fd20 rt30 ]','rt90 fd100 bk100 lt90 [6 fd20 lt30 ]'],d:'O cabo desce e volta. A roda fica em cima.'},
+  {t:'c',s:'[12 fd20 lt30 ] fd100',x:['fd100 [12 fd20 lt30 ]','[12 fd20 rt30 ] fd100'],d:'A roda vem primeiro, no início. Depois sai o traço.'},
+  {t:'n',s:'[? fd20 lt30 ]',x:['[6','[12','[3','[9'],d:'6 × 30 = 180: meia volta.'}]},
+ {n:'Curvas',q:[
+  {t:'d',s:'[18 fd15 lt10 ] lt90 fd170',x:['[18 fd15 lt10 ]','[36 fd15 lt10 ]','[18 fd15 rt10 ] rt90 fd170'],d:'Meia volta mais um traço reto: a letra D.'},
+  {t:'c',s:'[9 fd20 lt10 ]',x:['[18 fd20 lt10 ]','[9 fd20 rt10 ]'],d:'9 × 10 = 90: só um quarto da volta.'},
+  {t:'n',s:'lt90 [18 fd10 rt10 ] ? [18 fd10 rt10 ]',x:['lt180','lt90','rt90','bk50'],d:'Meia-volta para subir de novo: duas corcovas.'}]},
  {n:'Constelação',q:[
   {t:'c',s:'[5 fd150 rt144 ]',x:['[5 fd150 rt72 ]','[5 fd150 rt120 ]'],d:'Giro de 144° faz ponta fina. Com 72° sai um pentágono.'},
   {t:'d',s:'[5 fd60 lt72 fd60 rt144 ]',x:['[5 fd150 rt144 ]','[5 fd90 rt72 ]','[6 fd60 lt60 fd60 rt120 ]'],d:'Cada volta faz uma ponta, sem riscos por dentro.'},
   {t:'c',s:'[8 fd140 rt135 ]',x:['[8 fd140 rt45 ]','[5 fd140 rt144 ]'],d:'8 voltas, 8 pontas.'}]},
+ {n:'Pontas compridas',q:[
+  {t:'n',s:'[5 fd120 ? ]',x:['rt144','rt72','rt120','lt144'],d:'Ponta fina pede giro grande: 2 × 72 = 144.'},
+  {t:'d',s:'[3 fd80 rt160 fd80 lt40 ]',x:['[4 fd80 rt150 fd80 lt60 ]','[3 fd80 rt120 ]','[5 fd80 rt144 ]'],d:'3 voltas, 3 pontas compridas.'},
+  {t:'c',s:'[4 fd70 rt150 fd70 lt60 ]',x:['[3 fd70 rt160 fd70 lt40 ]','[6 fd70 rt120 fd70 lt60 ]'],d:'4 voltas, 4 pontas. 150 − 60 = 90 por volta.'}]},
+ {n:'Braços',q:[
+  {t:'d',s:'[4 fd50 rt90 fd50 lt90 fd50 lt90 ]',x:['[4 fd50 lt90 ]','[4 fd50 rt90 fd50 lt90 ]','[2 fd50 rt90 fd50 lt90 fd50 lt90 ]'],d:'São 3 traços por volta e 4 voltas: uma cruz.'},
+  {t:'n',s:'[4 fd50 rt90 fd50 lt90 fd50 ? ]',x:['lt90','rt90','lt45','rt45'],d:'Cada volta vira 90° no total. Em 4 voltas, fecha.'},
+  {t:'c',s:'[3 fd50 rt90 fd50 lt90 fd50 lt120 ]',x:['[4 fd50 rt90 fd50 lt90 fd50 lt90 ]','[3 fd50 lt120 ]'],d:'3 × 120 = 360: três partes iguais.'}]},
+ {n:'Raios e sóis',q:[
+  {t:'d',s:'[6 fd40 bk80 fd40 lt30 ]',x:['[6 fd40 bk40 lt30 ]','[3 fd40 bk80 fd40 lt60 ]','[6 fd80 bk80 lt30 ]'],d:'O <code>bk80</code> passa do centro: cada volta faz dois raios.'},
+  {t:'c',s:'[12 fd70 bk70 lt30 ]',x:['[12 fd70 lt30 ]','[6 fd70 bk70 lt30 ]'],d:'12 raios: 12 × 30 = 360.'},
+  {t:'n',s:'[8 fd80 bk80 ? ]',x:['lt45','lt90','lt30','lt60'],d:'360 ÷ 8 = 45.'}]},
+ {n:'Galhos',q:[
+  {t:'d',s:'lt90 fd80 lt45 fd40 bk40 rt90 fd40',x:['lt90 fd80 lt135 fd40 bk40 lt90 fd40','lt90 fd80 lt90 fd40 bk40 lt180 fd40','lt90 fd80 lt45 fd40 rt90 fd40'],d:'Dois galhos, 45° para cada lado. É a letra Y.'},
+  {t:'n',s:'lt90 fd80 lt45 fd40 ? rt90 fd40',x:['bk40','bk80','fd40','rt90'],d:'Volta ao tronco antes de fazer o outro galho.'},
+  {t:'c',s:'[3 fd40 lt90 fd30 bk30 rt90 ]',x:['[3 fd40 rt90 fd30 bk30 lt90 ]','[3 fd40 lt90 fd30 rt90 ]'],d:'Sobe 30 e volta 30: um pente, não uma escada.'}]},
+ {n:'Flores',q:[
+  {t:'d',s:'[3 fd60 lt60 fd60 lt120 fd60 lt60 fd60 rt120 ]',x:['[6 fd60 lt60 fd60 lt120 fd60 lt60 fd60 rt180 ]','[3 fd60 lt120 fd60 lt120 fd60 rt120 ]','[4 fd60 lt60 fd60 lt120 fd60 lt60 fd60 rt150 ]'],d:'3 losangos em volta do centro.'},
+  {t:'c',s:'[6 fd60 lt120 fd60 lt120 fd60 rt180 ]',x:['[3 fd60 lt120 fd60 lt120 fd60 rt120 ]','[6 fd60 lt60 ]'],d:'6 triângulos juntos formam um hexágono com raios.'},
+  {t:'n',s:'[4 fd50 lt90 fd50 lt90 fd50 lt90 fd50 ? ]',x:['rt180','rt150','lt90','rt90'],d:'Cada quadrado vira 90° do anterior: uma janela.'}]},
+ {n:'Caracol',q:[
+  {t:'d',s:'[6 fd40 lt30 ] [6 fd20 lt30 ]',x:['[6 fd20 lt30 ] [6 fd40 lt30 ]','[12 fd40 lt30 ]','[12 fd20 lt30 ]'],d:'Meia volta grande, meia volta pequena.'},
+  {t:'n',s:'fd20 lt90 fd40 lt90 fd60 lt90 ? lt90 fd100',x:['fd80','fd40','fd60','fd20'],d:'Cresce de 20 em 20: 20, 40, 60, 80, 100.'},
+  {t:'c',s:'fd100 lt90 fd80 lt90 fd60 lt90 fd40',x:['fd40 lt90 fd60 lt90 fd80 lt90 fd100','fd100 rt90 fd80 rt90 fd60 rt90 fd40'],d:'Os lados diminuem: 100, 80, 60, 40.'}]},
+ {n:'Detetive',q:[
+  {t:'n',s:'lt45 [4 fd80 ? ]',x:['rt90','lt90','rt45','bk80'],d:'<code>rt90</code> leva o quadrado girado para a direita.'},
+  {t:'n',s:'[? fd100 bk100 lt72 ]',x:['[5','[4','[3','[2'],d:'5 raios: 360 ÷ 72 = 5.'},
+  {t:'n',s:'? [3 fd100 lt120 ]',x:['lt60','rt60','lt90','lt30'],d:'O giro antes do <code>for</code> vira o desenho inteiro.'}]},
+ {n:'Girou tudo',q:[
+  {t:'d',s:'lt45 [4 fd100 lt90 ]',x:['[4 fd100 lt90 ]','rt45 [4 fd100 lt90 ]','lt30 [4 fd100 lt90 ]'],d:'45° antes do <code>for</code>: o quadrado fica de ponta.'},
+  {t:'c',s:'lt30 [3 fd100 lt120 ]',x:['[3 fd100 lt120 ]','lt90 [3 fd100 lt120 ]'],d:'30° antes, e o triângulo inteiro gira 30°.'},
+  {t:'d',s:'lt90 [6 fd60 rt60 ]',x:['lt90 [6 fd60 lt60 ]','[6 fd60 lt60 ]','[6 fd60 rt60 ]'],d:'Começa subindo e gira à direita: fica à direita do início.'}]},
+ {n:'Giros enormes',q:[
+  {t:'d',s:'[4 fd100 rt270 ]',x:['[4 fd100 rt90 ]','[3 fd100 rt120 ]','[3 fd100 rt270 ]'],d:'270° à direita é o mesmo que 90° à esquerda.'},
+  {t:'c',s:'fd100 lt300 fd100',x:['fd100 lt60 fd100','fd100 rt120 fd100'],d:'300° à esquerda é o mesmo que 60° à direita.'},
+  {t:'n',s:'[3 fd100 ? ]',x:['lt240','lt120','lt60','rt60'],d:'360 − 240 = 120: o mesmo que <code>rt120</code>.'}]},
+ {n:'Muitas pontas',q:[
+  {t:'d',s:'[7 fd120 rt154 ]',x:['[5 fd120 rt144 ]','[8 fd120 rt135 ]','[9 fd120 rt160 ]'],d:'7 voltas, 7 pontas. O giro exato seria 154,3°.'},
+  {t:'c',s:'[9 fd130 rt160 ]',x:['[9 fd130 rt40 ]','[6 fd130 rt160 ]'],d:'9 × 160 = 1440, que são 4 voltas inteiras.'},
+  {t:'n',s:'[8 fd120 ? ]',x:['rt135','rt45','rt144','rt120'],d:'Ponta de 45°: 180 − 45 = 135.'}]},
+ {n:'Ondas e cercas',q:[
+  {t:'d',s:'lt90 [9 fd12 rt20 ] [9 fd12 lt20 ]',x:['lt90 [9 fd12 rt20 ] lt180 [9 fd12 rt20 ]','lt90 [18 fd12 rt20 ]','rt90 [9 fd12 lt20 ] [9 fd12 rt20 ]'],d:'Gira à direita, depois à esquerda: uma onda.'},
+  {t:'c',s:'[3 fd40 lt90 fd40 bk80 fd40 rt90 ]',x:['[3 fd40 lt90 fd40 bk40 rt90 ]','[3 fd40 lt90 bk40 fd40 rt90 ]'],d:'O <code>bk80</code> passa da linha: a estaca sobe e desce.'},
+  {t:'n',s:'[4 fd30 lt90 fd40 ? rt90 ]',x:['bk40','fd40','bk20','rt90'],d:'Volta os 40 para continuar na linha de baixo.'}]},
+ {n:'Casa completa',q:[
+  {t:'d',s:'[4 fd100 lt90 ] lt90 fd100 rt30 fd100 rt120 fd100',x:['[4 fd100 lt90 ]','[4 fd100 lt90 ] lt60 fd100 rt120 fd100','[4 fd100 lt90 ] lt90 fd100 lt30 fd100 rt120 fd100'],d:'O quadrado, a parede de novo e o telhado.'},
+  {t:'n',s:'[4 fd100 lt90 ] lt90 fd100 ? fd100 rt120 fd100',x:['rt30','rt60','lt30','rt90'],d:'Subia a 90° e o telhado sobe a 60°: gira 30°.'},
+  {t:'c',s:'[4 fd60 rt90 ] lt60 fd60 rt120 fd60',x:['[4 fd60 rt90 ] lt30 fd60 rt60 fd60','[4 fd60 rt90 ] rt60 fd60 lt120 fd60'],d:'Quadrado para baixo, telhado para cima, a 60°.'}]},
+ {n:'Cristais',q:[
+  {t:'d',s:'[6 fd40 lt60 fd20 bk20 rt60 bk40 lt60 ]',x:['[6 fd40 bk40 lt60 ]','[3 fd40 lt60 fd20 bk20 rt60 bk40 lt120 ]','[6 fd40 lt120 fd20 bk20 rt120 bk40 lt60 ]'],d:'6 raios, cada um com um galho inclinado para a frente.'},
+  {t:'d',s:'[4 fd60 lt90 fd20 bk40 fd20 rt90 bk60 rt90 ]',x:['[4 fd60 bk60 rt90 ]','[4 fd60 lt90 fd20 bk20 rt90 bk60 rt90 ]','[6 fd60 lt90 fd20 bk40 fd20 rt90 bk60 rt60 ]'],d:'4 braços com uma barra na ponta.'},
+  {t:'n',s:'[6 fd60 lt45 fd20 bk20 rt90 fd20 bk20 lt45 ? lt60 ]',x:['bk60','bk40','fd20','bk20'],d:'Volta os 60 até o centro antes do próximo raio.'}]},
+ {n:'Quase iguais',q:[
+  {t:'c',s:'[5 fd60 lt72 ]',x:['[6 fd60 lt60 ]','[5 fd60 lt60 ]'],d:'5 lados, e 5 × 72 = 360: fecha.'},
+  {t:'c',s:'lt90 fd50 [4 fd50 rt90 ]',x:['lt90 [4 fd50 rt90 ]','lt90 fd50 [4 fd50 lt90 ]'],d:'Sobe 50 e faz o quadrado à direita.'},
+  {t:'d',s:'[4 fd50 rt90 ] fd50 [4 fd50 rt90 ]',x:['[4 fd50 rt90 ] [4 fd50 lt90 ]','[4 fd100 rt90 ]','[4 fd50 rt90 ] fd100 [4 fd50 rt90 ]'],d:'Anda 50 e repete: dois quadrados colados.'}]},
+ {n:'Formas grudadas',q:[
+  {t:'d',s:'[6 fd50 lt60 ] [6 fd50 rt60 ]',x:['[6 fd50 lt60 ] [3 fd50 rt120 ]','[12 fd50 lt60 ]','[4 fd50 lt90 ] [6 fd50 rt60 ]'],d:'Um hexágono para cima e outro para baixo.'},
+  {t:'c',s:'[3 fd60 lt120 ] [3 fd60 rt120 ]',x:['[3 fd60 lt120 ] [3 bk60 lt120 ]','[3 fd60 lt120 ] [4 fd60 rt90 ]'],d:'Dois triângulos com um lado em comum: um losango.'},
+  {t:'n',s:'[4 fd80 lt90 ] ? [4 fd40 lt90 ]',x:['bk40','fd40','rt90','fd80'],d:'Recua 40: o quadrado pequeno encosta do lado de fora.'}]},
  {n:'Leitura de mestre',q:[
   {t:'d',s:'[36 fd10 lt10 ]',x:['[18 fd10 lt10 ]','[6 fd60 lt60 ]','[4 fd50 lt90 ]'],d:'36 lados pequenos parecem um círculo. 36 × 10 = 360.'},
   {t:'c',s:'[4 lt60 fd50 rt120 fd50 lt60 ]',x:['[4 rt60 fd50 lt120 fd50 rt60 ]','[4 lt60 fd50 rt60 ]'],d:'Sobe, desce e volta a olhar para a frente: um dente por volta.'},
   {t:'d',s:'[6 fd60 lt60 fd30 bk30 rt120 fd30 bk30 lt60 bk60 rt60 ]',x:['[6 fd60 bk60 rt60 ]','[4 fd60 lt60 fd30 bk30 rt120 fd30 bk30 lt60 bk60 rt90 ]','[6 fd60 lt60 fd30 bk30 lt60 bk60 rt60 ]'],d:'6 voltas, 6 galhos. Cada galho tem duas pontinhas.'}]}];
 // a pergunta em jogo ocupa o lugar da fase: o resto do jogo lê QZ como se fosse uma forma comum
 const QZ={quiz:1,b:[],alvo:[],sol:[],n:'',d:''},QS={r:0,cert:0,err:false,ops:[],esc:-1,est:'escolhe'},segsDe=s=>une(simula(le(s)).segs);
-QUIZ.forEach((f,k)=>{f.quiz=1;f.alvo=segsDe((f.q.find(q=>q.t==='c')||f.q[0]).s);f.t=['#7b35e3','#1163e6','#c0267e','#0a8a4c'][k%4]});
+// todas as opções como programas inteiros; a primeira é a certa
+const opcoes=q=>q.t==='n'?q.x.map(o=>q.s.replace('?',q.s.includes('[?')?o.slice(1):o)):[q.s,...q.x],vagaDe=q=>le(q.s.replace('[?','[0').replace('?','xx0')).findIndex(b=>b.c==='xx'||b.c==='for'&&!b.n);
+QUIZ.forEach((f,k)=>{f.quiz=1;f.alvo=segsDe(opcoes(f.q.find(q=>q.t!=='d'))[0]);f.t=['#7b35e3','#1163e6','#c0267e','#0a8a4c'][k%4]});
 FASES[-2]={n:'?',t:'#ffb800',alvo:(P=>[...P.slice(1).map((p,i)=>[...P[i],...p,i]),[34,0,34,3,20]])([[0,78],[8,98],[26,109],[46,108],[62,96],[66,78],[58,62],[42,50],[34,38],[34,24]])};
 const embaralha=l=>{for(let i=l.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[l[i],l[j]]=[l[j],l[i]]}return l};
 function comecaQ(i){QZ.n=FASES[i].n;QS.r=QS.cert=0;prontaQ()}
-function prontaQ(){const q=FASES[S.f].q[QS.r];QS.err=false;QS.esc=-1;QS.est='escolhe';QS.ops=embaralha([q.s,...q.x].map((s,k)=>({s,p:le(s),alvo:segsDe(s),certo:!k})));
-  QZ.t_=q.t;QZ.alvo=q.t==='c'?segsDe(q.s):[];QZ.quadro=q.t==='c'?QZ.alvo:QS.ops.flatMap(o=>o.alvo);QZ.u=q.t==='c'&&QZ.alvo.length>4?1:0;QZ.sol=le(q.s);S.p=q.t==='d'?le(q.s):[];S.e=[];S.voltas=0;
+function prontaQ(){const q=FASES[S.f].q[QS.r];QS.err=false;QS.esc=-1;QS.est='escolhe';QS.vaga=q.t==='n'?vagaDe(q):-1;QS.ops=embaralha(opcoes(q).map((s,k)=>({s,p:le(s),alvo:segsDe(s),certo:!k})));
+  QZ.t_=q.t;const certa=opcoes(q)[0];QZ.alvo=q.t!=='d'?segsDe(certa):[];QZ.quadro=q.t!=='d'?QZ.alvo:QS.ops.flatMap(o=>o.alvo);QZ.u=QZ.alvo.length>4?1:0;QZ.sol=le(certa);S.p=q.t==='c'?[]:le(certa);S.e=[];S.voltas=0;
   QZ.d=`<span class="pts" aria-label="Pergunta ${QS.r+1} de 3">${[0,1,2].map(k=>`<i class="${k<QS.r?'f':k===QS.r?'a':''}" style="--cor:${tinta(S.f)}"></i>`).join('')}</span>${PERGUNTA[q.t]}`}
-const linhaQ=p=>{let d=false,n=0;return p.map((b,li)=>{if(b.c==='fim'){d=false;return''}const h=`<span class="ql${d?' den':''}" data-l="${li}" style="--c:${COR[b.c]}"><i>${++n}</i>${b.c==='for'?`for i in range(<b>${b.n}</b>):`:`t.${b.c}(<b>${b.n}</b>)`}</span>`;if(b.c==='for')d=true;return h}).join('')};
+const linhaQ=(p,v=-1,mostra)=>{let d=false,n=0;return p.map((b,li)=>{if(b.c==='fim'){d=false;return''}const h=`<span class="ql${d?' den':''}${li===v?' fal'+(mostra?'':' vazia'):''}" data-l="${li}" style="--c:${COR[b.c]}"><i>${++n}</i>${b.c==='for'?li===v&&!mostra?'for i in range(?):':`for i in range(<b>${b.n}</b>):`:li===v&&!mostra?'?':`t.${b.c}(<b>${b.n}</b>)`}</span>`;if(b.c==='for')d=true;return h}).join('')};
 // miniaturas na mesma escala e com o ponto de partida, para poder comparar
 function miniQ(o){const P=QZ.quadro.flatMap(a=>[[a[0],-a[1]],[a[2],-a[3]]]).concat([[0,0]]),x=P.map(p=>p[0]),y=P.map(p=>p[1]),L=Math.max(Math.max(...x)-Math.min(...x),Math.max(...y)-Math.min(...y),60)*1.26,X=(Math.max(...x)+Math.min(...x)-L)/2,Y=(Math.max(...y)+Math.min(...y)-L)/2,g=[];for(let v=Math.ceil(X/50)*50;v<X+L;v+=50)g.push(`M${v} ${Y}v${L}`);for(let v=Math.ceil(Y/50)*50;v<Y+L;v+=50)g.push(`M${X} ${v}h${L}`);
   return`<svg viewBox="${[X,Y,L,L].map(v=>v.toFixed(1)).join(' ')}" aria-hidden="true"><path class="qg" d="${g.join('')}" stroke-width="${L*.007}"/><path class="qt" d="${o.alvo.map(a=>`M${a[0].toFixed(1)} ${(-a[1]).toFixed(1)}L${a[2].toFixed(1)} ${(-a[3]).toFixed(1)}`).join('')}" stroke-width="${L*.042}"/><circle class="qp" r="${L*.045}" stroke-width="${L*.022}"/></svg>`}
 function pintaQ(){const c=QZ.t_==='c',A='ABCD';$('jogo').classList.toggle('qd4',!c);$('jogo').style.setProperty('--tq',tinta(S.f));$('prog').querySelectorAll('.bl,.esp').forEach(e=>e.remove());
-  $('qz').innerHTML=c?QS.ops.map((o,k)=>`<button class="qc" data-q="${k}" aria-label="Código ${A[k]}: ${o.p.filter(b=>b.c!=='fim').map(b=>NOME[b.c]+' '+b.n).join(', ')}"><u>${A[k]}</u><span class="qls">${linhaQ(o.p)}</span></button>`).join(''):`<div class="qc so"><span class="qls">${linhaQ(S.p)}</span></div>`;
-  $('paleta').innerHTML=c?'':QS.ops.map((o,k)=>`<button class="qd" data-q="${k}" aria-label="Desenho ${A[k]}"><u>${A[k]}</u>${miniQ(o)}</button>`).join('');$('qz').scrollTop=0;medeQ();vezQ()}
+  $('qz').innerHTML=c?QS.ops.map((o,k)=>`<button class="qc" data-q="${k}" aria-label="Código ${A[k]}: ${o.p.filter(b=>b.c!=='fim').map(b=>NOME[b.c]+' '+b.n).join(', ')}"><u>${A[k]}</u><span class="qls">${linhaQ(o.p)}</span></button>`).join(''):`<div class="qc so"><span class="qls">${linhaQ(S.p,QS.vaga)}</span></div>`;
+  $('paleta').innerHTML=c?'':QZ.t_==='n'?QS.ops.map((o,k)=>{const b=o.p[QS.vaga],t=b.c==='for'?`range(${b.n})`:`t.${b.c}(${b.n})`;return`<button class="qn" data-q="${k}" style="--c:${COR[b.c]}" aria-label="${NOME[b.c]} ${b.n}">${t}</button>`}).join(''):QS.ops.map((o,k)=>`<button class="qd" data-q="${k}" aria-label="Desenho ${A[k]}"><u>${A[k]}</u>${miniQ(o)}</button>`).join('');$('qz').scrollTop=0;medeQ();vezQ()}
 // maior letra que cabe, com os códigos um embaixo do outro ou lado a lado
 function medeQ(){const z=$('qz'),W=z.clientWidth,H=z.clientHeight,C_=[...z.querySelectorAll('.qc')];if(!W||!H||!C_.length)return;const nL=C_.map(e=>e.querySelectorAll('.ql').length),ch=C_.map(e=>Math.max(...[...e.querySelectorAll('.ql')].map(l=>l.textContent.length+(l.classList.contains('den')?1.5:0)))),n=C_.length,so=n===1,cheio=so&&nL[0]>7,al=so&&!cheio?2.06:1.74;z.classList.toggle('cheio',cheio);
   // conta: g entre os códigos, m de margem em cada um, al de altura por linha; 'justo' aperta tudo quando a letra ficaria pequena
   const conta=(g,m,al)=>[Math.min((W-30)/(Math.max(...ch)*.6),(H-(n-1)*g-n*m)/(nL.reduce((a,b)=>a+b,0)*al)),n>1?Math.min(((W-(n-1)*g)/n-12)/(Math.max(...ch)*.575+.9),(H-m-20)/(Math.max(...nL)*al)):0];
   let f=conta(7,14,al);const justo=Math.max(...f)<10.5;if(justo)f=conta(4,8,1.53);const lado=f[1]>f[0];z.classList.toggle('justo',justo);z.classList.toggle('lado',lado);z.style.setProperty('--f',Math.max(8,Math.min(n>1?17:19,Math.max(...f))).toFixed(2)+'px')}
 function vezQ(){const c=QZ.t_==='c',b=S.e[C.i]||(QS.est==='roda'?S.e[S.e.length-1]:null),i=QS.esc;document.querySelectorAll('[data-q]').forEach(e=>{const k=+e.dataset.q,o=QS.ops[k];e.classList.toggle('sel',k===i&&QS.est!=='escolhe');e.classList.toggle('x',!!o.x);e.classList.toggle('ok',QS.est==='certo'&&o.certo);e.disabled=!!o.x||QS.est!=='escolhe'});
-  const raiz=c?$('qz').querySelector(`[data-q="${i}"]`):$('qz');$('qz').querySelectorAll('.vez,.ruim').forEach(e=>e.classList.remove('vez','ruim'));if(raiz){if(b&&QS.est==='roda'){raiz.querySelector(`[data-l="${b.li}"]`)?.classList.add('vez');const l=b.fo!==undefined&&raiz.querySelector(`[data-l="${b.fo}"]`);if(l){l.classList.add('vez');l.dataset.v=`${b.it+1}/${S.p[b.fo].n}`}}else if(c&&ruim>=0&&QS.est==='escolhe')raiz.querySelector(`[data-l="${ruim}"]`)?.classList.add('ruim')}
+  const raiz=c?$('qz').querySelector(`[data-q="${i}"]`):$('qz');$('qz').querySelectorAll('.vez,.ruim').forEach(e=>e.classList.remove('vez','ruim'));if(raiz){if(b&&QS.est==='roda'){raiz.querySelector(`[data-l="${b.li}"]`)?.classList.add('vez');const l=b.fo!==undefined&&raiz.querySelector(`[data-l="${b.fo}"]`);if(l){l.classList.add('vez');l.dataset.v=`${b.it+1}/${S.p[b.fo].n}`}}else if(QZ.t_!=='d'&&ruim>=0&&QS.est==='escolhe')raiz.querySelector(`[data-l="${ruim}"]`)?.classList.add('ruim')}
   if(QS.est!=='roda')$('qz').querySelectorAll('[data-v]').forEach(e=>delete e.dataset.v);const p=$('qseg');p.disabled=QS.est!=='certo';p.textContent=QS.est==='certo'?QS.r<2?'Continuar':'Ver estrelas':QS.est==='roda'?'Conferindo…':'Escolha uma opção'}
-function escolheQ(k){const o=QS.ops[k];if(QS.est!=='escolhe'||!o||o.x||!$('fim').hidden)return;QS.esc=k;QS.est='roda';if(QZ.t_==='c')S.p=o.p.map(b=>({...b}));else QZ.alvo=o.alvo;QZ.u=QZ.alvo.length>4?1:0;pousaSom();$('rodar').onclick()}
+function escolheQ(k){const o=QS.ops[k];if(QS.est!=='escolhe'||!o||o.x||!$('fim').hidden)return;QS.esc=k;QS.est='roda';if(QZ.t_==='d')QZ.alvo=o.alvo;else S.p=o.p.map(b=>({...b}));if(QZ.t_==='n')$('qz').querySelector('.qls').innerHTML=linhaQ(S.p,QS.vaga,true);QZ.u=QZ.alvo.length>4?1:0;pousaSom();$('rodar').onclick()}
 function acabouQ(){if(QS.est!=='roda')return;const q=FASES[S.f].q[QS.r],c=C.conf,li=c.i>=0?S.e[C.segs[c.i][4]].li:-1;C.giro=null;
   if(c.ok){QS.est='certo';if(!QS.err)QS.cert++;C.ganhou=true;[523,659,784].forEach((f,k)=>tom(f,.18,.1,k*.09));dica(QZ.d.replace(PERGUNTA[q.t],`<span><b class="sim">Isso!</b> ${q.d}</span>`));C3.festa();vezQ();if(document.activeElement===document.body||document.activeElement?.dataset.q)$('qseg').focus({preventScroll:true});return}
-  QS.err=true;QS.ops[QS.esc].x=true;QS.est='escolhe';ruim=li;tom(210,.16,.08);vezQ();dica(QZ.t_==='d'?'O código riscou outro desenho. Qual é ele?':li>=0?`Quase! A linha ${nu(li)} saiu do desenho. Tente outro código.`:'Quase! Faltou um pedaço. Tente outro código.',true)}
+  QS.err=true;QS.ops[QS.esc].x=true;QS.est='escolhe';ruim=li;tom(210,.16,.08);vezQ();dica(QZ.t_==='d'?'O código riscou outro desenho. Qual é ele?':(li>=0?`Quase! A linha ${nu(li)} saiu do desenho.`:'Quase! Faltou um pedaço.')+(QZ.t_==='n'?' Tente outra linha.':' Tente outro código.'),true)}
 function segueQ(){if(QS.est!=='certo'||!$('fim').hidden)return;if(QS.r<2){const tec=$('qseg').matches(':focus-visible');QS.r++;prontaQ();zera();dica(QZ.d);pintaQ();C3.fase();if(tec)document.querySelector('[data-q]').focus({preventScroll:true});return}
   const i=S.f;G.est[i]=Math.max(G.est[i]||0,QS.cert||1);guarda();[523,659,784,1047].forEach((f,k)=>tom(f,.2,.1,k*.09));venceu(QS.cert||1,0)}
 
 REPS.forEach(f=>{f.rep=1;f.sol=le(f.s);f.alvo=une(simula(f.sol).segs);FASES.push(f)});EUROPA.forEach(prepara);ASIA.forEach(prepara);ORIENTE.forEach(prepara);OCEANIA.forEach(prepara);AFRICA.forEach(prepara);FASES.push(...QUIZ);
-const ORD=[...Array(120)].map((_,i)=>i<12?i:i<24?i+12:i<36?i+84:i<48?i-24:i-12),mx=()=>F().mx||MAX,nu=li=>nl(S.p.slice(0,li+1));
+const ORD=[...Array(158)].map((_,i)=>i<12?i:i<24?i+12:i<74?i+84:i<86?i-62:i-50),tam=g=>g<108?12:10,numDe=i=>i<108?i%12+1:i-107,grupoDe=i=>i<108?Math.floor(i/12)*12:i-(i-108)%10,mx=()=>F().mx||MAX,nu=li=>nl(S.p.slice(0,li+1));
 
 /* ---------- estado ---------- */
 const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,CH='canetei-1';
-let G={est:{},prog:{},mudo:false,num:{fd:100,bk:50,rt:90,lt:90}};try{const g=JSON.parse(localStorage.getItem(CH)||localStorage.getItem('canetou-1'));if(g&&typeof g==='object'){
+const MUDOU={114:128,115:129,116:130,117:131,118:141,119:157};let G={v:2,est:{},prog:{},mudo:false,num:{fd:100,bk:50,rt:90,lt:90}};try{const g=JSON.parse(localStorage.getItem(CH)||localStorage.getItem('canetou-1'));if(g&&typeof g==='object'){
   // memória estragada não pode impedir o jogo de abrir: só entra o que faz sentido
   const ob=v=>v&&typeof v==='object'&&!Array.isArray(v)?v:{},blocos=p=>Array.isArray(p)&&p.every(b=>b&&typeof b==='object'&&b.c in COR);
-  for(const k in ob(g.est)){const v=Math.round(g.est[k]);if(FASES[k]&&v>0)G.est[k]=Math.min(3,v)}
+  for(const k in ob(g.est)){const v=Math.round(g.est[k]);// as fases do Adivinhe mudaram de lugar quando ele cresceu: as estrelas vão junto
+   const q=g.v===2?k:MUDOU[k]||k;if(FASES[q]&&v>0)G.est[q]=Math.min(3,v)}
   for(const k in ob(g.prog))if(blocos(g.prog[k]))G.prog[k]=g.prog[k];
   for(const k in ob(g.feitas))if(Array.isArray(g.feitas[k])&&g.feitas[k].every(blocos))(G.feitas=G.feitas||{})[k]=g.feitas[k];
   for(const k in G.num)if(Number.isFinite(ob(g.num)[k]))G.num[k]=g.num[k];
@@ -729,17 +885,17 @@ return{retrato,vitrine,fase,muda,festa,mede,proj,bloco,leve,liga(){if(!ligado){l
 /* ---------- início ---------- */
 const proxima=()=>ORD.find(i=>!G.est[i])??0;
 // os mundos: cada um tem grupos de 12 fases; nas bandeiras, cada grupo é um continente
-const MUNDOS=[{n:'Formas',d:'Da linha à estrela',g:[0],f:[4,9,11],c:['#1163e6','#1f73f5','#0c50c4']},{n:'Repetição',d:'Com o bloco for',g:[24],f:[30,34,35],c:['#0b7f8f','#0f91a2','#075f6c']},{n:'Adivinhe',d:'Código ou desenho?',g:[108],f:[118,113,-2],c:['#7b35e3','#8544ea','#5a1fb8']},{n:'Bandeiras',d:'Pelo mundo todo',g:[12,36,48,60,72,84,96],f:[49,83,23],c:['#d8371b','#e4482b','#b32810']}];
-const CONT={12:'América do Sul',36:'Europa',48:'Ásia',60:'Oriente Médio',72:'Oceania',84:'África 1',96:'África 2'},grupoDe=i=>Math.floor(i/12)*12,mundoDe=i=>MUNDOS.findIndex(m=>m.g.includes(grupoDe(i))),feitas=a=>FASES.slice(a,a+12).filter((_,k)=>G.est[a+k]).length;
+const MUNDOS=[{n:'Formas',d:'Da linha à estrela',g:[0],f:[4,9,11],c:['#1163e6','#1f73f5','#0c50c4']},{n:'Repetição',d:'Com o bloco for',g:[24],f:[30,34,35],c:['#0b7f8f','#0f91a2','#075f6c']},{n:'Adivinhe',d:'Código ou desenho?',g:[108,118,128,138,148],f:[141,113,-2],c:['#7b35e3','#8544ea','#5a1fb8']},{n:'Bandeiras',d:'Pelo mundo todo',g:[12,36,48,60,72,84,96],f:[49,83,23],c:['#d8371b','#e4482b','#b32810']}];
+const CONT={12:'América do Sul',36:'Europa',48:'Ásia',60:'Oriente Médio',72:'Oceania',84:'África 1',96:'África 2',108:'Passos',118:'Ângulos',128:'Repetição',138:'Padrões',148:'Mestre'},mundoDe=i=>MUNDOS.findIndex(m=>m.g.includes(grupoDe(i))),feitas=a=>FASES.slice(a,a+tam(a)).filter((_,k)=>G.est[a+k]).length;
 // os desenhos dos cartões são fotografados um por quadro, para não travar; primeiro os que estão na tela
 let vezF=0;function fotos(raiz){const eu=++vezF;let F_=[...raiz.querySelectorAll('.foto')];const uma=()=>{if(eu!==vezF||S.tela==='jogo'||!F_.length)return;const f_=e=>+(e.dataset.i??e.parentNode.dataset.f),P=embPronto?F_:F_.filter(e=>!FASES[f_(e)].e);if(!P.length)return embOk.then(()=>requestAnimationFrame(uma));const e=P.find(e=>{const r=e.getBoundingClientRect();return r.bottom>-60&&r.top<innerHeight+260})||P[0],f=f_(e);F_=F_.filter(x=>x!==e);e.style.backgroundImage=C3.retrato(f,'i'in e.dataset||!!G.est[f],150,134);requestAnimationFrame(uma)};requestAnimationFrame(uma)}
 function mostra(t){S.tela=t;for(const[id,q]of[['ini','ini'],['mundo','mundo'],['jogo','jogo']])$(id).hidden=q!==t}
 function inicio(){mostra('ini');const p=proxima(),n=Object.keys(G.est).length;$('jogar').innerHTML=play+(!n||G.est[p]?'Jogar':p<12?'Fase '+(p+1):FASES[p].rep?'Repetição '+(p-23):FASES[p].quiz?'Adivinhe '+(p-107):FASES[p].n);
-  $('mundos').innerHTML=MUNDOS.map((m,k)=>{const t=m.g.length*12,q=m.g.reduce((a,g)=>a+feitas(g),0);return`<button class="mundo" data-m="${k}" style="--cm:${m.c[0]}"><span class="leque">${m.f.map(i=>`<span class="foto" data-i="${i}"></span>`).join('')}</span><span><b>${m.n}</b><small>${q?`${q} de ${t} fases`:`${t} fases · ${m.d.replace('for','<b style="display:inline;font:700 14px var(--mono)">for</b>')}`}</small><span class="barra" role="img" aria-label="${q} de ${t} fases prontas"><i style="width:${q?Math.max(6,q/t*100):0}%"></i></span></span></button>`}).join('');C3.vitrine();fotos($('mundos'))}
-function mundo(k,g){const m=MUNDOS[k],p=proxima();if(!m.g.includes(g))g=m.g.find(a=>feitas(a)<12)??m.g[0];S.m=k;S.g=g;mostra('mundo');const M=$('mundo');M.style.setProperty('--c1',m.c[1]);M.style.setProperty('--c2',m.c[2]);$('mnome').textContent=m.n;
-  let s=0;for(let i=g;i<g+12;i++)s+=G.est[i]||0;$('mtot').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.200-6.8-5-4.8 6.9-.9z"/></svg>${s} de 36`;$('mtot').hidden=!s;
-  $('conts').hidden=m.g.length<2;$('conts').innerHTML=m.g.length<2?'':m.g.map(a=>`<button data-g="${a}" aria-pressed="${a===g}">${CONT[a]}${feitas(a)?`<small>${feitas(a)}/12</small>`:''}</button>`).join('');
-  $('grade').innerHTML=FASES.slice(g,g+12).map((f,j)=>{const i=g+j;return`<button data-f="${i}" class="${G.est[i]?'feita':i===p?'atual':''}"><span class="foto"></span><span>${j+1}. ${f.n}</span>${estrelas(G.est[i]||0)}</button>`}).join('');$('mnota').textContent=g===12?'A Guiana Francesa é parte da França e usa a bandeira francesa.':g>=84?'A África tem 54 países. Aqui estão 24.':'';M.scrollTop=0;fotos($('grade'))}
+  $('mundos').innerHTML=MUNDOS.map((m,k)=>{const t=m.g.reduce((a,g)=>a+tam(g),0),q=m.g.reduce((a,g)=>a+feitas(g),0);return`<button class="mundo" data-m="${k}" style="--cm:${m.c[0]}"><span class="leque">${m.f.map(i=>`<span class="foto" data-i="${i}"></span>`).join('')}</span><span><b>${m.n}</b><small>${q?`${q} de ${t} fases`:`${t} fases · ${m.d.replace('for','<b style="display:inline;font:700 14px var(--mono)">for</b>')}`}</small><span class="barra" role="img" aria-label="${q} de ${t} fases prontas"><i style="width:${q?Math.max(6,q/t*100):0}%"></i></span></span></button>`}).join('');C3.vitrine();fotos($('mundos'))}
+function mundo(k,g){const m=MUNDOS[k],p=proxima();if(!m.g.includes(g))g=m.g.find(a=>feitas(a)<tam(a))??m.g[0];S.m=k;S.g=g;mostra('mundo');const M=$('mundo');M.style.setProperty('--c1',m.c[1]);M.style.setProperty('--c2',m.c[2]);$('mnome').textContent=m.n;
+  let s=0;for(let i=g;i<g+tam(g);i++)s+=G.est[i]||0;$('mtot').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.200-6.8-5-4.8 6.9-.9z"/></svg>${s} de ${tam(g)*3}`;$('mtot').hidden=!s;
+  $('conts').hidden=m.g.length<2;$('conts').innerHTML=m.g.length<2?'':m.g.map(a=>`<button data-g="${a}" aria-pressed="${a===g}">${CONT[a]}${feitas(a)?`<small>${feitas(a)}/${tam(a)}</small>`:''}</button>`).join('');
+  $('grade').innerHTML=FASES.slice(g,g+tam(g)).map((f,j)=>{const i=g+j;return`<button data-f="${i}" class="${G.est[i]?'feita':i===p?'atual':''}"><span class="foto"></span><span>${numDe(i)}. ${f.n}</span>${estrelas(G.est[i]||0)}</button>`}).join('');$('mnota').textContent=g===12?'A Guiana Francesa é parte da França e usa a bandeira francesa.':g===84||g===96?'A África tem 54 países. Aqui estão 24.':'';M.scrollTop=0;fotos($('grade'))}
 /* o botão voltar do aparelho faz o mesmo caminho: fase → mundo → abertura */
 const marcaH=(st,troca)=>{try{history[troca?'replaceState':'pushState'](st,'')}catch(e){}},onde=()=>{try{return history.state||{}}catch(e){return{}}};
 const vaiMundo=(k,g)=>{mundo(k,g);marcaH({tela:'mundo',k,g:S.g})};
@@ -750,8 +906,8 @@ function recua(){mao(true);if($('num').open)$('num').close();const de=S.tela,o=o
     de==='jogo'&&!F().livre?mostraMundoDe(S.f):inicio();return}
   mostraMundoDe(S.f);marcaH({tela:'mundo',k:S.m,g:S.g},true)}
 addEventListener('popstate',e=>{const o=e.state||{};document.querySelectorAll('dialog[open]').forEach(d=>d.close());mao(true);if(o.tela==='jogo'&&(FASES[o.f]))abre(o.f,true);else if(o.tela==='mundo'&&MUNDOS[o.k]){if(S.tela==='jogo'&&!F().livre){mostraMundoDe(S.f);marcaH({tela:'mundo',k:S.m,g:S.g},true)}else mundo(o.k,o.g)}else inicio()});
-function abre(i,quieto){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(!quieto){const o=onde();S.tela==='jogo'?marcaH({tela:'jogo',f:i,de:o.de||'ini'},true):marcaH({tela:'jogo',f:i,de:S.tela})}S.f=i;if(FASES[i].quiz)comecaQ(i);$('jogo').classList.toggle('quiz',!!F().quiz);if(G.est[i]){delete G.prog[i];if(G.feitas)delete G.feitas[i]}const B_=!!F().band;S.num={};S.feitas=B_&&Array.isArray(G.feitas?.[i])?[...G.feitas[i]]:[];if(B_&&!F().livre)monta();if(F().livre){const g=G.livre,P=Array.isArray(g?.partes)?g.partes.filter(p=>Array.isArray(p)&&valida(p)&&p.every(b=>(PL.b.includes(b.c)||b.c==='fim')&&(b.c!=='color'||b.n in MLIVRE.k)&&(b.c!=='goto'||Array.isArray(b.n)))&&nl(p)<=MLIVRE.mx).slice(0,MAXP):[];S.partes=P.length?P:[[]];S.k=Math.max(0,Math.min(g?.k|0,S.partes.length-1));S.p=S.partes[S.k].map(b=>({id:++uid,...b}));montaL()}else if(!F().quiz)S.p=Array.isArray(G.prog[i])&&valida(G.prog[i])?G.prog[i].map(b=>({id:++uid,c:b.c,n:b.n})):B_?comeco():F().ini?le(F().ini).map(b=>({id:++uid,...b})):[];$('jogo').classList.toggle('rep',!!F().rep);S.hist=[];$('jogo').classList.toggle('band',B_);$('meta').hidden=!B_||!!F().livre;$('pronto').hidden=!F().livre;$('jogo').classList.toggle('livre',!!F().livre);if(B_&&!F().livre){$('meta').setAttribute('aria-label','Como fica: '+F().n);embOk.then(()=>{if(S.f===i)inteira(F(),312,$('meta'))})}mostra('jogo');$('fim').hidden=true;$('nome').innerHTML=F().livre?F().n:`<b>${i%12+1}</b> ${F().n}`;
-  $('topo').style.setProperty('--ct',tinta(i));$('trilho').innerHTML=FASES.map((_,k)=>Math.floor(k/12)!==Math.floor(i/12)?'':`<i class="${G.est[k]?'f ':''}${k===i?'a':''}" style="--cor:${tinta(k)}"></i>`).join('');
+function abre(i,quieto){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(!quieto){const o=onde();S.tela==='jogo'?marcaH({tela:'jogo',f:i,de:o.de||'ini'},true):marcaH({tela:'jogo',f:i,de:S.tela})}S.f=i;if(FASES[i].quiz)comecaQ(i);$('jogo').classList.toggle('quiz',!!F().quiz);if(G.est[i]){delete G.prog[i];if(G.feitas)delete G.feitas[i]}const B_=!!F().band;S.num={};S.feitas=B_&&Array.isArray(G.feitas?.[i])?[...G.feitas[i]]:[];if(B_&&!F().livre)monta();if(F().livre){const g=G.livre,P=Array.isArray(g?.partes)?g.partes.filter(p=>Array.isArray(p)&&valida(p)&&p.every(b=>(PL.b.includes(b.c)||b.c==='fim')&&(b.c!=='color'||b.n in MLIVRE.k)&&(b.c!=='goto'||Array.isArray(b.n)))&&nl(p)<=MLIVRE.mx).slice(0,MAXP):[];S.partes=P.length?P:[[]];S.k=Math.max(0,Math.min(g?.k|0,S.partes.length-1));S.p=S.partes[S.k].map(b=>({id:++uid,...b}));montaL()}else if(!F().quiz)S.p=Array.isArray(G.prog[i])&&valida(G.prog[i])?G.prog[i].map(b=>({id:++uid,c:b.c,n:b.n})):B_?comeco():F().ini?le(F().ini).map(b=>({id:++uid,...b})):[];$('jogo').classList.toggle('rep',!!F().rep);S.hist=[];$('jogo').classList.toggle('band',B_);$('meta').hidden=!B_||!!F().livre;$('pronto').hidden=!F().livre;$('jogo').classList.toggle('livre',!!F().livre);if(B_&&!F().livre){$('meta').setAttribute('aria-label','Como fica: '+F().n);embOk.then(()=>{if(S.f===i)inteira(F(),312,$('meta'))})}mostra('jogo');$('fim').hidden=true;$('nome').innerHTML=F().livre?F().n:`<b>${numDe(i)}</b> ${F().n}`;
+  $('topo').style.setProperty('--ct',tinta(i));$('trilho').innerHTML=FASES.map((_,k)=>grupoDe(k)!==grupoDe(i)?'':`<i class="${G.est[k]?'f ':''}${k===i?'a':''}" style="--cor:${tinta(k)}"></i>`).join('');
   zera();paleta();planeja();dica(dicaF());arruma();C3.fase();mao()}
 // ao montar, só a primeira volta; o botão Rodar faz todas
 function planeja(tudo){if(F().quiz&&!tudo){S.e=[];S.voltas=0;return}const r=plano(S.p,!tudo&&!F().livre);S.e=r.e;S.voltas=r.n;$('rodar').classList.remove('pulsa')}
@@ -810,7 +966,7 @@ function acabou(){if(F().quiz)return acabouQ();if(S.voltas&&C.conf.i<0)return fa
   if(!C.conf.ok){if(C.conf.i>=0)tom(210,.16,.08);else if(C.lento)dica('Falta um pedaço.');return}
   if(C.ganhou)return;C.ganhou=true;C.giro=null;const n=nl(S.p),m=nl(F().sol),e=n<=m?3:n<=m+3?2:1,i=S.f,eu=C;G.est[i]=Math.max(G.est[i]||0,e);guarda();dica('Canetei!');[523,659,784,1047].forEach((f,k)=>tom(f,.2,.1,k*.09));C3.festa();
   setTimeout(()=>{if(C===eu&&C.ganhou&&S.f===i&&S.tela==='jogo')venceu(e,m)},calmo?300:1700)}
-function venceu(e,m){const B_=F().band,u=S.f===ORD[ORD.length-1],n=nl(S.p)+(B_?S.feitas.reduce((a,p)=>a+nl(p),0):0);$('fim').innerHTML=`<div class="lin">${estrelas(e)}${F().n}</div><p>${F().quiz?`Acertou ${QS.cert} de 3 na primeira tentativa.`:e===3?n+(n===1?' linha':' linhas')+' de Python.':`Dá para fazer com ${m} blocos.`}</p><div class="b">${F().quiz?e<3?'<button class="pil claro" id="fden">De novo</button>':'':'<button class="pil claro" id="fcod">Código</button>'}${e<3&&!B_&&!F().quiz?'<button class="pil claro" id="fde">Melhorar</button>':''}<button class="pil azul" id="fpr">${u?'Ver fases':S.f===11?'Repetição':S.f===35?'Adivinhe':S.f===119?'Bandeiras':S.f===23?'Europa':S.f===47?'Ásia':S.f===59?'Oriente Médio':S.f===71?'Oceania':S.f===83?'África':'Próxima'}</button></div>`;
+function venceu(e,m){const B_=F().band,u=S.f===ORD[ORD.length-1],n=nl(S.p)+(B_?S.feitas.reduce((a,p)=>a+nl(p),0):0);$('fim').innerHTML=`<div class="lin">${estrelas(e)}${F().n}</div><p>${F().quiz?`Acertou ${QS.cert} de 3 na primeira tentativa.`:e===3?n+(n===1?' linha':' linhas')+' de Python.':`Dá para fazer com ${m} blocos.`}</p><div class="b">${F().quiz?e<3?'<button class="pil claro" id="fden">De novo</button>':'':'<button class="pil claro" id="fcod">Código</button>'}${e<3&&!B_&&!F().quiz?'<button class="pil claro" id="fde">Melhorar</button>':''}<button class="pil azul" id="fpr">${u?'Ver fases':S.f===11?'Repetição':S.f===35?'Adivinhe':S.f===157?'Bandeiras':S.f===23?'Europa':S.f===47?'Ásia':S.f===59?'Oriente Médio':S.f===71?'Oceania':S.f===83?'África':'Próxima'}</button></div>`;
   $('fim').hidden=false;if(!calmo){$('fim').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});$('fim').querySelectorAll('.est svg').forEach((s,i)=>s.animate([{transform:'scale(0) rotate(-60deg)'},{transform:'scale(1.35)',offset:.65},{transform:'none'}],{duration:420,delay:150+i*150,fill:'backwards'}))}
   $('fim').focus({preventScroll:true});if($('fcod'))$('fcod').onclick=abreCod;if($('fden'))$('fden').onclick=()=>abre(S.f,true);if($('fde'))$('fde').onclick=()=>{$('fim').hidden=true;dica(`Tente com ${m} blocos.`)};$('fpr').onclick=()=>u?recua():abre(ORD[ORD.indexOf(S.f)+1])}
 
@@ -866,7 +1022,7 @@ $('desfaz').onclick=()=>{const h=S.hist.pop();if(!h)return;S.p=JSON.parse(h);tom
 $('rodar').onclick=()=>{planeja(true);dica(dicaF());C.feito=[];C.segs=[];C.vivo=null;C.giro=null;C.pulo={de:{...C.T},pa:{x:0,y:0,h:0},t:0};C.i=0;C.t=0;C.lento=true;C.ganhou=false;C.D=0;C.vivos=[];C.tinge=null;C.suja=true;C.up=false;C.cor=S.cor;if(F().band)C.sim=simB([],S.cor,S.z);julga();arruma();C3.muda()};
 const ro=new ResizeObserver(()=>{if(S.tela==='jogo'){arruma();veste()}C3.mede()});for(const z of['plano','vit','prog'])ro.observe($(z));
 
-window.__jogo={QS,QZ,escolheQ,MUNDOS,mundo,vaiMundo,recua,inicio,mx,MLIVRE,abreParte,ORD,plano,nl,REPS,leB,simB,confereB,monta,PT,inteira,S,G,FASES,simula,confere,le,texto,abre,poe,C:()=>C,C3,proj:C3.proj};
+window.__jogo={passo:desenha,opcoes,QS,QZ,escolheQ,MUNDOS,mundo,vaiMundo,recua,inicio,mx,MLIVRE,abreParte,ORD,plano,nl,REPS,leB,simB,confereB,monta,PT,inteira,S,G,FASES,simula,confere,le,texto,abre,poe,C:()=>C,C3,proj:C3.proj};
 try{window.claude?.hot?.snapshot(()=>({f:S.f,tela:S.tela,m:S.m,g:S.g}))}catch(e){}
 const inicia=d=>{inicio();marcaH({tela:'ini'},true);if(d&&d.tela==='jogo'&&FASES[d.f])abre(d.f);else if(d&&d.tela==='mundo'&&MUNDOS[d.m])vaiMundo(d.m,d.g);C3.liga()};if(window.claude?.hot?.ready)window.claude.hot.ready(inicia);else inicia(window.claude?.hot?.data);
 }

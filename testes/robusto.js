@@ -9,6 +9,7 @@ const abre=async(o={},antes)=>{const c=await b.newContext({viewport:{width:390,h
 if(!so||so==='memoria'){
  const fila=[...LL];await Promise.all([0,1,2].map(async()=>{for(let l;l=fila.shift();){const[c,p]=await abre({},p=>p.addInitScript(l=>{localStorage.setItem('canetei-1',l)},l));
   const r=await p.evaluate(()=>{const J=__jogo;J.C3.leve.on=true;try{for(const f of[0,12,24,108,-1,1])J.abre(f);J.poe('fd');const t=J.texto();J.inicio();return Object.values(J.G.est).every(v=>v>=1&&v<=3)&&/fd\(\d+\)/.test(t)?'':'estado ruim'}catch(e){return e.message}});ok(!r,'memória '+l+': '+r);await c.close()}}));
+ {const[c,p]=await abre({},p=>p.addInitScript(()=>{localStorage.setItem('canetei-1','{"est":{"108":3,"114":2,"118":3,"119":1}}')}));const g=await p.evaluate(()=>{const a=JSON.stringify(__jogo.G.est);__jogo.abre(0);return a});ok(g==='{"108":3,"128":2,"141":3,"157":1}','estrelas acompanham as fases que mudaram de lugar: '+g);await c.close()}
  const[c,p]=await abre({},p=>p.addInitScript(()=>{localStorage.setItem('canetei-1','{"est":{"0":3,"12":2},"prog":{"1":[{"c":"fd","n":50}]},"num":{"fd":70},"mudo":true}')}));
  ok(await p.evaluate(()=>{const G=__jogo.G;return G.est[0]===3&&G.est[12]===2&&G.prog[1][0].n===50&&G.num.fd===70&&G.num.rt===90&&G.mudo===true}),'progresso bom é mantido');await c.close()}
 
@@ -30,7 +31,7 @@ if(!so||so==='grafico'){const[c,p]=await abre();
 if(!so||so==='macaco'){const sem=+process.argv[4]||1,T=[[390,740],[740,390],[1100,760],[320,568]],log=[];let s=sem*7919,k=0;const r=k=>{s=(s*1103515245+12345)%2147483648;return Math.floor(s/65536)%k};
  const[c,p]=await abre({viewport:{width:T[sem%4][0],height:T[sem%4][1]}});p.log=log;await p.evaluate(()=>{__jogo.C3.leve.on=true});const fim=Date.now()+40000;
  while(Date.now()<fim&&bad<4){k++;const q=r(20);try{
-  if(q===0){const f=[r(120),r(12)+108,-1][r(3)];log.push('abre '+f);await p.evaluate(f=>__jogo.abre(f),f)}
+  if(q===0){const f=[r(158),r(50)+108,-1][r(3)];log.push('abre '+f);await p.evaluate(f=>__jogo.abre(f),f)}
   else if(q===1){log.push('voltar');await p.evaluate(()=>{if((history.state||{}).tela!=='ini')history.back()})}
   else if(q===2){log.push('esc');await p.keyboard.press('Escape')}
   else if(q<6){const L=await p.$$('#paleta [data-c],.bl'),A=await p.$('#prog');if(L.length&&A){const x=await L[r(L.length)].boundingBox(),y=await A.boundingBox();if(x&&y){log.push('arrasta');await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down();await p.mouse.move(y.x+r(Math.ceil(y.width)),y.y+r(Math.ceil(y.height)),{steps:3});if(!r(6))await p.mouse.move(5,5,{steps:2});await p.mouse.up()}}}
