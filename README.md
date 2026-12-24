@@ -28,9 +28,17 @@ São 12 fases, entre as formas e as bandeiras. As linhas são limitadas: só dá
 - Ao montar, a caneta faz só a primeira volta. **Rodar** faz todas e mostra a contagem.
 - Um `for` não entra em outro `for`.
 
+## Modo livre
+
+Folha em branco, todos os blocos e 12 cores.
+
+- O desenho tem até 8 partes, cada uma com até 12 linhas. Toque no número para voltar a uma parte e no **+** para abrir outra.
+- O botão amarelo transforma o desenho em bandeira. Dali dá para copiar o código e guardar a imagem.
+- O desenho fica salvo só no aparelho.
+
 ## Bandeiras
 
-São 24: 12 da América do Sul, do Peru ao Brasil, e 12 da Europa, da Polônia ao Reino Unido. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
+São 36: 12 da América do Sul, do Peru ao Brasil, 12 da Europa, da Polônia ao Reino Unido, e 12 da Ásia, da Indonésia à China. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
 
 - O `goto` abre um mapa: toque no ponto e veja o par (x, y).
 - O jogo confere o que se vê no papel. Risco fora do lugar pede `pu`.
@@ -45,8 +53,9 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `index.html`: o jogo inteiro. Precisa de internet para carregar o three.js e as letras.
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
-- `testes/bandeiras.py`: roda o código das 24 bandeiras no `turtle` e compara as cores na tela.
+- `testes/bandeiras.py`: roda o código das 36 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
+- `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
