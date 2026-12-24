@@ -60,7 +60,8 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 
 ## Arquivos
 
-- `index.html`: o jogo inteiro. Precisa de internet para carregar o three.js e as letras.
+- `index.html`: o jogo.
+- `partes/`: three.js, letras e brasões das bandeiras. O jogo não busca nada em outros sites. Se faltar o three.js, tenta o cdnjs; se faltar o resto, abre com letra comum e sem os brasões.
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
 - `testes/bandeiras.py`: roda o código das 84 bandeiras no `turtle` e compara as cores na tela.
@@ -68,6 +69,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `testes/adivinhe.js`: as 36 perguntas. Gera `adivinhe.json`, que o `contas.py` também confere.
 - `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
 - `testes/mundos.js`: a abertura, os mundos, os continentes e o caminho de volta.
+- `testes/robusto.js`: progresso danificado, rede ruim, 3D desligado pelo aparelho e toques ao acaso.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
