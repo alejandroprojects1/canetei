@@ -7,6 +7,8 @@
 - `t.rt(90)`: gira à direita
 - `t.lt(90)`: gira à esquerda
 
+Nas bandeiras entram `t.goto(x, y)`, `t.home()`, `t.pu()`, `t.pd()`, `t.color()`, `t.begin_fill()`, `t.end_fill()`, `t.circle()` e `t.dot()`.
+
 ## Como jogar
 
 1. Escolha uma das 12 fases, da linha à estrela.
@@ -18,10 +20,24 @@ O botão `< >` mostra o programa em Python, pronto para copiar e rodar no comput
 
 O jogo confere o desenho, não o código: qualquer caminho certo vale. Usar poucos blocos dá mais estrelas. O progresso fica guardado só no aparelho.
 
+## Bandeiras da América do Sul
+
+São 12, do Peru ao Brasil. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
+
+- O `goto` abre um mapa: toque no ponto e veja o par (x, y).
+- O jogo confere o que se vê no papel. Risco fora do lugar pede `pu`.
+- No Python, a estrela riscada fica com um buraco no meio. O `dot` tapa.
+- Brasões, sóis completos, estrelas da Venezuela e a faixa do Brasil aparecem no fim. Eles não entram no código.
+- Medidas arredondadas para números inteiros. Peru, Bolívia e Venezuela aparecem sem o brasão.
+
+Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimedia Commons.
+
 ## Arquivos
 
 - `index.html`: o jogo inteiro. Precisa de internet para carregar o three.js e as letras.
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
+- `testes/bandeiras.js`: o mesmo para as bandeiras.
+- `testes/bandeiras.py`: roda o código das 12 bandeiras no `turtle` e compara as cores na tela.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
