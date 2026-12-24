@@ -20,6 +20,14 @@ O botão `< >` mostra o programa em Python, pronto para copiar e rodar no comput
 
 O jogo confere o desenho, não o código: qualquer caminho certo vale. Usar poucos blocos dá mais estrelas. O progresso fica guardado só no aparelho.
 
+## Repetição com `for`
+
+São 12 fases, entre as formas e as bandeiras. As linhas são limitadas: só dá para resolver repetindo.
+
+- O bloco `for` abraça as linhas até o seu pé. Arraste o pé para mudar o que repete.
+- Ao montar, a caneta faz só a primeira volta. **Rodar** faz todas e mostra a contagem.
+- Um `for` não entra em outro `for`.
+
 ## Bandeiras da América do Sul
 
 São 12, do Peru ao Brasil. Cada bandeira é feita em partes, com um programa curto em cada uma. Algumas partes já vêm prontas.
@@ -38,6 +46,7 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
 - `testes/bandeiras.py`: roda o código das 12 bandeiras no `turtle` e compara as cores na tela.
+- `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
 - `testes/contas.py`: compara as contas do jogo com o `turtle` do Python.
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
