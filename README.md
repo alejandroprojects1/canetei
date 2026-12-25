@@ -75,6 +75,10 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
 
+## Fichas para imprimir
+
+`fichas/canetei-fichas-adivinhe.pdf` tem uma folha A4 por fase do Adivinhe: o estudante lê o código e desenha o que ele forma. Imprima em tamanho real (100%).
+
 ## Miniaturas
 
 Os desenhos dos cartões ficam prontos em `partes/*.webp`, uma folha por grupo, para o jogo abrir rápido. Se mudar ou criar uma fase, refaça as folhas:

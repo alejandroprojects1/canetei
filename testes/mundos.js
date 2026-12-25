@@ -31,4 +31,5 @@ for(const[nome,w,h,touch]of telas.filter(t=>!so||t[0]===so)){const[c,p]=await ab
   await p.evaluate(()=>__jogo.inicio())}
  // todos os desenhos acabam aparecendo
  await p.evaluate(()=>__jogo.mundo(3,72));await p.waitForFunction(()=>[...document.querySelectorAll('#grade .foto')].every(x=>x.style.backgroundImage.startsWith('url')),null,{timeout:20000}).then(()=>ok(1,''),()=>ok(0,nome+': desenhos dos cartões'));await c.close()}
+{const p=await b.newPage({viewport:{width:390,height:740}});await p.goto('file://'+require('path').resolve(__dirname,'../index.html'));const v=[];for(const[k,g]of[[0,0],[2,108],[2,148],[3,36]]){await p.evaluate(([k,g])=>__jogo.vaiMundo(k,g),[k,g]);v.push(await p.locator('#fichas').isVisible())}ok(v.join()==='false,true,true,false','botão das fichas só no Adivinhe: '+v);const h=await p.locator('#fichas').getAttribute('href');ok(require('fs').existsSync(require('path').resolve(__dirname,'..',h.split('/canetei/')[1])),'PDF das fichas existe')}
 await b.close();console.log('mundos',so||'tudo',n-bad,'de',n);process.exit(bad?1:0)})()
