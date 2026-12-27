@@ -77,9 +77,11 @@ Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvf
 
 ## Fichas para imprimir
 
-`fichas/canetei-fichas-adivinhe.pdf` tem uma folha A4 por fase do Adivinhe: o estudante lê o código e desenha o que ele forma. Imprima em tamanho real (100%).
+`fichas/canetei-fichas-adivinhe.pdf` tem duas partes, com uma folha A4 por fase do Adivinhe em cada uma. Parte 1: ler o código e desenhar. Parte 2: ver a figura e escrever o código. Imprima em tamanho real (100%).
 
 No plano e nas fichas, um quadradinho sempre vale 10 passos.
+
+Em Adivinhe, **Conferir ficha** abre os 150 desafios impressos para montar o código do papel e ver se ele forma a figura. O endereço com `#f12` abre direto a ficha 12: é o que o QR code da folha faz. Teste: `testes/fichas.js`.
 
 ## Miniaturas
 
