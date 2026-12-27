@@ -79,6 +79,8 @@ Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvf
 
 `fichas/canetei-fichas-adivinhe.pdf` tem uma folha A4 por fase do Adivinhe: o estudante lê o código e desenha o que ele forma. Imprima em tamanho real (100%).
 
+No plano e nas fichas, um quadradinho sempre vale 10 passos.
+
 ## Miniaturas
 
 Os desenhos dos cartões ficam prontos em `partes/*.webp`, uma folha por grupo, para o jogo abrir rápido. Se mudar ou criar uma fase, refaça as folhas:
