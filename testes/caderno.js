@@ -1,0 +1,18 @@
+// node caderno.js [pasta] [nome da tela]: o caderno "Cada Bandeira, um Mundo" ligado ao mundo Bandeiras
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path');let n=0,bad=0;const raiz=path.resolve(__dirname,'..'),pasta=process.argv[2],ok=(c,t)=>{n++;if(!c){bad++;console.log('FALHOU',t)}};
+(async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+for(const[t,w,h]of[['celular',390,740],['estreito',320,568],['deitado',760,360],['tablet',820,1100],['computador',1366,720]].filter(t=>!process.argv[3]||t[0]===process.argv[3])){const c=await b.newContext({viewport:{width:w,height:h},hasTouch:w<1000,isMobile:w<1000,permissions:['clipboard-read','clipboard-write']}),p=await c.newPage();p.on('pageerror',e=>ok(0,e.message));await p.addInitScript(()=>addEventListener('DOMContentLoaded',()=>{__jogo.C3.leve.on=true}));
+ if(process.env.THREE)await p.route('**/three.min.js',r=>r.fulfill({body:fs.readFileSync(process.env.THREE),contentType:'application/javascript'}));await p.goto('file://'+raiz+'/index.html');const ve=s=>p.locator(s).isVisible();
+ await p.evaluate(()=>__jogo.vaiMundo(2,108));ok(await ve('#fichas')&&await ve('#conferir')&&!await ve('#caderno')&&!await ve('#criar'),t+': Adivinhe só tem fichas');
+ await p.evaluate(()=>__jogo.vaiMundo(3,12));ok(!await ve('#fichas')&&!await ve('#conferir')&&await ve('#caderno')&&await ve('#criar'),t+': Bandeiras tem caderno');
+ const e=await p.evaluate(()=>{const e=[];for(const i of['caderno','criar']){const r=document.getElementById(i).getBoundingClientRect();if(r.left<0||r.right>innerWidth||r.height<44)e.push(i)}if(document.documentElement.scrollWidth>innerWidth)e.push('rola de lado');return e});ok(!e.length,t+': '+e);
+ ok(fs.existsSync(path.join(raiz,'fichas',(await p.getAttribute('#caderno','href')).split('/').pop())),'o arquivo existe');
+ if(pasta){await p.locator('#criar').scrollIntoViewIfNeeded();await p.screenshot({path:`${pasta}/caderno-${t}.png`})}
+ // código longo: um botão para cada quadro, sem perder linha
+ await p.evaluate(()=>{const J=__jogo,i=J.FASES.findIndex(f=>f.n==='Austrália');J.abre(i);J.S.feitas=J.FASES[i].p.filter(q=>!q.ok).slice(0,-1).map(q=>q.sol);J.monta();J.S.p=J.FASES[i].p[J.S.k].sol.map((b,k)=>({...b,id:9e3+k}));document.getElementById('ver').click()});
+ const B=p.locator('#quadros button'),q=await B.count();ok(q===3,t+': quadros '+q);let T=[];for(let k=0;k<q;k++){await B.nth(k).click();await p.waitForTimeout(60);T.push(await p.evaluate(()=>navigator.clipboard.readText()))}
+ ok(T.join('\n')===await p.evaluate(()=>__jogo.texto()),t+': quadros somam o código');ok(T.every(x=>x.split('\n').length<=60),t+': 60 linhas');
+ ok(await p.evaluate(()=>{const d=document.getElementById('cod'),r=document.getElementById('quadros').getBoundingClientRect();return d.scrollWidth<=d.clientWidth+1&&[...document.querySelectorAll('#quadros button')].every(b=>b.scrollWidth<=b.clientWidth+1)}),t+': quadros cabem');if(pasta)await p.screenshot({path:`${pasta}/cod-${t}.png`});
+ await p.evaluate(()=>{document.getElementById('cod').close();__jogo.abre(0);__jogo.poe('fd');document.getElementById('ver').click()});ok(!await ve('#quadros'),t+': código curto sem quadros');
+ await p.evaluate(()=>{document.getElementById('cod').close();__jogo.vaiMundo(3,36)});await p.locator('#criar').click();ok(await p.evaluate(()=>!!__jogo.FASES[__jogo.S.f].livre),t+': criar abre o Modo livre');await p.locator('#voltar').click();await p.waitForTimeout(500);ok(await ve('#caderno'),t+': voltar cai em Bandeiras');await c.close()}
+console.log('caderno',process.argv[3]||'',n-bad,'de',n);await b.close();process.exit(bad?1:0)})()

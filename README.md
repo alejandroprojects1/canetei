@@ -75,6 +75,16 @@ Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimed
 
 Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvfb-run python3 testes/contas.py /tmp/casos.json`.
 
+## Cada Bandeira, um Mundo
+
+`fichas/canetei-cada-bandeira-um-mundo.pdf` é um caderno de 12 páginas, com capa em vetor e campos para digitar ou escrever à mão. O percurso tem três etapas:
+
+1. Escolher uma das 84 bandeiras e desenhá-la no Canetei.
+2. Passar o código para o caderno. Quando ele é longo, a janela Python copia 60 linhas por vez, uma parte para cada quadro.
+3. Criar a própria bandeira no Modo livre.
+
+No mundo Bandeiras, os botões **Caderno em PDF** e **Criar a minha bandeira** levam a cada etapa. Teste: `testes/caderno.js`.
+
 ## Fichas para imprimir
 
 `fichas/canetei-fichas-adivinhe.pdf` tem duas partes, com uma folha A4 por fase do Adivinhe em cada uma. Parte 1: ler o código e desenhar. Parte 2: ver a figura e escrever o código. Imprima em tamanho real (100%).
