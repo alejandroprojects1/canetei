@@ -405,6 +405,103 @@ const AFRICA=[
   {s:'c.verde ( 0,240 43,240 187,144 360,144 360,96 187,96 43,0 )',d:'O branco está pronto. O Y verde fica por dentro dele: são 8 pontos.'},
   {s:'c.amarelo ^ 0,29 v ( 0,211 137,120 )',d:'Um triângulo amarelo.'},
   {s:'c.preto ^ 0,48 v ( 0,192 108,120 )',d:'Um triângulo preto por dentro.'}]}];
+// os 26 estados e o Distrito Federal, por região
+const BRASIL=[
+ {n:'Acre',w:300,h:210,t:'#008f4c',br:1,k:{verde:'#008f4c',amarelo:'#fdea02',vermelho:'#ed1c24'},p:[{s:'c.verde ( 300,210 300,0 )',d:'Metade da bandeira é um triângulo verde.'},
+  {s:'c.amarelo ( 0,210 300,210 )',d:'O amarelo é a outra metade.'},
+  {s:'c.vermelho ^ 16,174 v ( [5 fd58 rt144 ] )',b:BE,v:BEs(29,58,81),d:'A Estrela Solitária fica no canto.'},
+  {s:'^ 45,164 *23',b:BD,v:{dot:[12,23,69]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Rondônia',w:300,h:210,t:'#002580',br:1,k:{azul:'#002580',amarelo:'#f3e718',verde:'#00994c',branco:'#ffffff'},p:[{s:faixa('azul',0,105,300,210),d:'O céu ocupa a metade de cima.'},
+  {s:faixa('amarelo',0,0,300,105),d:'O amarelo pode ir até embaixo. O verde cobre depois.'},
+  {s:'c.verde ( 150,105 300,0 )',d:'O triângulo verde sobe até o centro.'},
+  {s:'c.branco ^ 100,142 v ( [5 fd100 rt144 ] )',b:BE,v:BEs(50,100,140),d:'A estrela se apoia na ponta do triângulo.'},
+  {s:'^ 150,126 *40',b:BD,v:{dot:[20,40,120]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Amazonas',w:294,h:210,t:'#d20000',br:1,k:{vermelho:'#d20000',azul:'#001e78'},e:['am_',5.68,143.56,114.66,62.92,'As estrelas'],p:[{s:faixa('vermelho',0,70,294,140),d:'Três faixas de 70. O branco é o papel.'},
+  {s:faixa('azul',0,140,126,210),d:'Um retângulo azul no canto. As estrelas são os municípios.'}]},
+ {n:'Tocantins',w:300,h:210,t:'#1946b4',br:1,k:{azul:'#1946b4',amarelo:'#ffd700'},e:['to_',90,45,120,120,'O Sol'],p:[{s:'c.azul ^ 0,75 v ( 0,210 195,210 )',d:'Um triângulo azul no canto de cima.'},
+  {s:'c.amarelo ^ 105,0 v ( 300,135 300,0 )',d:'O amarelo é igual, no canto oposto.'}]},
+ {n:'Roraima',w:300,h:210,t:'#008200',br:1,k:{azul:'#00a5ff',verde:'#008200',vermelho:'#dc0000',amarelo:'#f8c300'},p:[{s:'c.azul ^ 0,90 v ( 0,210 240,210 )',d:'O céu azul, no canto de cima.'},
+  {s:'c.verde ^ 60,0 v ( 300,120 300,0 )',d:'As matas verdes, no canto de baixo.'},
+  {s:faixa('vermelho',0,27,300,33),d:'A linha do Equador: uma faixa fina, de 6.'},
+  {s:'c.amarelo ^ 79,128 v ( [5 fd142 rt144 ] )',b:BE,v:BEs(71,142,199),d:'A estrela cobre parte da linha.'},
+  {s:'^ 150,105 *57',b:BD,v:{dot:[28,57,171]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Pará',w:300,h:200,t:'#eb2939',br:1,k:{vermelho:'#eb2939',branco:'#ffffff',azul:'#0071ce'},p:[{s:faixa('vermelho',0,0,300,200),d:'Pinte o fundo inteiro.'},
+  {s:'c.branco ^ 0,169 v ( 0,200 60,200 300,31 300,0 240,0 )',d:'A faixa inclinada é a linha do Equador. Ela tem 6 pontos.'},
+  {s:'c.azul ^ 126,108 v ( [5 fd49 rt144 ] )',b:BE,v:BEs(24,49,69),d:'Uma estrela azul, bem no centro.'},
+  {s:'^ 150,100 *20',b:BD,v:{dot:[10,20,60]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Amapá',w:300,h:210,t:'#00994c',br:1,k:{preto:'#000000',verde:'#00994c',azul:'#002580',amarelo:'#f3e718'},e:['ap_',22.6,78.4,53.2,53.2,'A fortaleza'],p:[{s:'c.preto ^ 0,210 v ( 75,135 300,135 300,140 77,140 7,210 ) ^ 14,210 v ( 79,145 300,145 300,150 81,150 21,210 )',ok:1},
+  {s:'c.preto ^ 0,0 v ( 75,75 300,75 300,70 77,70 7,0 ) ^ 14,0 v ( 79,65 300,65 300,60 81,60 21,0 )',ok:1},
+  {s:'c.verde ( 0,210 75,135 300,135 300,75 75,75 )',d:'Os fios estão prontos. O verde faz um funil de 6 pontos.'},
+  {s:'c.azul ^ 21,210 v ( 81,150 300,150 300,210 )',d:'O azul fica em cima, com 4 pontos.'},
+  {s:'c.amarelo ^ 21,0 v ( 81,60 300,60 300,0 )',d:'O amarelo é o reflexo do azul.'}]},
+ {n:'Paraíba',w:300,h:210,t:'#f00000',br:1,k:{preto:'#000000',vermelho:'#f00000'},e:['pb_',162.2,95,75.6,20,'A palavra NEGO'],p:[{s:faixa('preto',0,0,100,210),d:'O preto ocupa um terço.'},
+  {s:faixa('vermelho',100,0,300,210),d:'O vermelho ocupa os outros dois.'}]},
+ {n:'Alagoas',w:300,h:200,t:'#0077b8',br:1,k:{vermelho:'#da251d',azul:'#0077b8'},e:['al_',103.4,48.6,93,102.8,'O brasão'],p:[{s:faixa('vermelho',0,0,100,200),d:'Faixas em pé, com 100 cada.'},
+  {s:faixa('azul',200,0,300,200),d:'Pule o branco e pinte do outro lado.'}]},
+ {n:'Rio Grande do Norte',w:300,h:200,t:'#009b3a',br:1,k:{verde:'#009b3a'},e:['rn_',93,41.8,114,116.6,'O brasão'],p:[{s:faixa('verde',0,100,300,200),d:'Metade verde, metade branca. O branco é o papel.'}]},
+ {n:'Bahia',w:300,h:200,t:'#003087',br:1,k:{vermelho:'#d31920',azul:'#003087',branco:'#ffffff'},p:[{s:faixa('vermelho',0,0,300,50),d:'São 4 faixas de 50. O branco é o papel.'},
+  {s:faixa('vermelho',0,100,300,150),d:'Pule 50 e faça a outra.'},
+  {s:faixa('azul',0,100,100,200),d:'Um quadrado azul de 100, no canto.'},
+  {s:'c.branco ^ 11,118 v ( 50,186 89,118 )',d:'O triângulo tem 3 pontos.'}]},
+ {n:'Sergipe',w:400,h:280,t:'#00923f',br:1,k:{verde:'#00923f',amarelo:'#f8c300',azul:'#28166f',branco:'#ffffff'},p:[{s:faixa('amarelo',0,0,400,70)+' '+faixa('verde',0,70,400,140),ok:1},
+  {s:faixa('amarelo',0,140,400,210),d:'Faixas de 70. Falta a terceira.'},
+  {s:faixa('verde',0,210,400,280),d:'O verde fecha em cima.'},
+  {s:faixa('azul',0,140,140,280),d:'Um quadrado azul de 140.'},
+  {s:'c.branco ^ 9,261 v ( [5 fd30 rt144 ] ) ^ 24,256 *12 ^ 101,261 v ( [5 fd30 rt144 ] ) ^ 116,256 *12 ^ 9,169 v ( [5 fd30 rt144 ] ) ^ 24,164 *12 ^ 101,169 v ( [5 fd30 rt144 ] ) ^ 116,164 *12',ok:1},
+  {s:'c.branco ^ 40,220 v ( [5 fd61 rt144 ] )',b:BE,v:BEs(30,61,85),d:'Quatro estrelas estão prontas. A maior fica no centro.'},
+  {s:'^ 70,210 *24',b:BD,v:{dot:[12,24,72]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Pernambuco',w:300,h:200,t:'#3155a4',br:1,k:{azul:'#3155a4',vermelho:'#c34342'},e:['pe_',38.8,80,222.4,110.2,'O arco-íris'],p:[{s:faixa('azul',0,80,300,200),d:'O azul vai do 80 até em cima.'},
+  {s:faixa('vermelho',147,15,153,65),d:'A cruz: primeiro, em pé.'},
+  {s:faixa('vermelho',135,44,165,51),d:'Agora deitada. O arco-íris vem depois.'}]},
+ {n:'Ceará',w:400,h:280,t:'#258f44',br:1,k:{verde:'#258f44',amarelo:'#fff200',branco:'#ffffff'},e:['ce_',162.93,89.87,74.13,100.53,'O brasão'],p:[{s:faixa('verde',0,0,400,280),d:'Parece a do Brasil. Comece pelo fundo.'},
+  {s:'c.amarelo ^ 34,140 v ( 200,246 366,140 200,34 )',d:'O losango tem 4 pontas.'},
+  {s:'c.branco ^ 200,140 *140',b:BB,v:{dot:[70,140,200]},d:'O círculo aqui é branco.'}]},
+ {n:'Maranhão',w:270,h:180,t:'#25247b',br:1,k:{vermelho:'#c53425',preto:'#000000',azul:'#25247b',branco:'#ffffff'},p:[{s:faixa('vermelho',0,0,270,20)+' '+faixa('preto',0,40,270,60)+' '+faixa('preto',0,120,270,140),ok:1},
+  {s:faixa('vermelho',0,80,270,100),d:'São 9 listras de 20. Falta a vermelha do meio.'},
+  {s:faixa('vermelho',0,160,270,180),d:'Mais uma vermelha, em cima.'},
+  {s:faixa('azul',0,90,90,180),d:'Um quadrado azul de 90.'},
+  {s:'c.branco ^ 13,145 v ( [5 fd64 rt144 ] )',b:BE,v:BEs(32,64,90),d:'A estrela fica no meio do quadrado.'},
+  {s:'^ 45,135 *26',b:BD,v:{dot:[13,26,78]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Piauí',w:390,h:260,t:'#0b1097',br:1,k:{amarelo:'#ffd500',verde:'#56a134',azul:'#0b1097',branco:'#ffffff'},e:['pi_',14.56,165.62,120.9,11.18,'A data'],p:[{s:faixa('amarelo',0,0,390,260),d:'Pinte o fundo inteiro.'},
+  {s:'c.verde [7 ( fd390 lt90 fd20 lt90 fd390 ) rt90 ^ fd20 v rt90 ]',b:BC,v:{fd:[20,60,390],lt:[45,90,144],rt:[45,90,144]},d:'São 7 listras verdes. Faça uma e repita com <code>for</code>.'},
+  {s:faixa('azul',0,160,150,260),d:'O retângulo azul cobre as listras.'},
+  {s:'c.branco ^ 37,227 v ( [5 fd76 rt144 ] )',b:BE,v:BEs(38,76,106),d:'A estrela Antares, no retângulo.'},
+  {s:'^ 75,215 *30',b:BD,v:{dot:[15,30,90]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Distrito Federal',w:360,h:260,t:'#00b241',br:1,k:{verde:'#00b241'},e:['df_',124.08,68.24,110.64,124.8,'A cruz'],p:[{s:faixa('verde',121,66,237,196),d:'Só um retângulo verde, no meio da folha.'}]},
+ {n:'Mato Grosso do Sul',w:300,h:210,t:'#009ddc',br:1,k:{verde:'#00a160',azul:'#009ddc',amarelo:'#ffe900'},p:[{s:'c.verde ^ 0,60 v ( 0,210 150,210 )',d:'Um triângulo verde no canto.'},
+  {s:'c.azul ( 210,210 300,210 300,0 )',d:'O azul tem 4 pontos. A faixa branca é o papel.'},
+  {s:'c.amarelo ^ 225,53 v ( [5 fd60 rt144 ] )',b:BE,v:BEs(30,60,84),d:'A estrela dourada fica no canto de baixo.'},
+  {s:'^ 255,44 *24',b:BD,v:{dot:[12,24,72]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Goiás',w:400,h:280,t:'#1fa22e',br:1,k:{verde:'#1fa22e',amarelo:'#ffdd00',azul:'#00519e',branco:'#ffffff'},p:[{s:faixa('verde',0,0,400,280),d:'Pinte o fundo inteiro.'},
+  {s:'c.amarelo [4 ( fd400 lt90 fd35 lt90 fd400 ) rt90 ^ fd35 v rt90 ]',b:BC,v:{fd:[35,105,400],lt:[45,90,144],rt:[45,90,144]},d:'São 4 listras amarelas. Faça uma e repita com <code>for</code>.'},
+  {s:faixa('azul',0,175,140,280),d:'O retângulo azul fica no canto.'},
+  {s:'c.branco ^ 7,257 v ( [5 fd42 rt144 ] ) ^ 28,250 *17 ^ 91,257 v ( [5 fd42 rt144 ] ) ^ 112,250 *17 ^ 7,208 v ( [5 fd42 rt144 ] ) ^ 28,201 *17 ^ 91,208 v ( [5 fd42 rt144 ] ) ^ 112,201 *17',ok:1},
+  {s:'c.branco ^ 54,231 v ( [5 fd32 rt144 ] )',b:BE,v:BEs(16,32,45),d:'É o Cruzeiro do Sul. Falta a estrela do meio.'},
+  {s:'^ 70,226 *13',b:BD,v:{dot:[6,13,39]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Mato Grosso',w:400,h:280,t:'#28166f',br:1,k:{azul:'#28166f',branco:'#ffffff',verde:'#00923f',amarelo:'#f8c300'},p:[{s:faixa('azul',0,0,400,280),d:'Parece a do Brasil, com outras cores.'},
+  {s:'c.branco ^ 34,140 v ( 200,246 366,140 200,34 )',d:'O losango tem 4 pontas.'},
+  {s:'c.verde ^ 200,140 *140',b:BB,v:{dot:[70,140,200]},d:'O círculo verde fica no centro.'},
+  {s:'c.amarelo ^ 134,162 v ( [5 fd133 rt144 ] )',b:BE,v:BEs(66,133,186),d:'As pontas da estrela tocam o círculo.'},
+  {s:'^ 200,140 *53',b:BD,v:{dot:[27,53,159]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Espírito Santo',w:400,h:280,t:'#0096e1',br:1,k:{rosa:'#f09bbe',azul:'#0096e1'},e:['es_',89.6,119.73,220.8,40.53,'A frase'],p:[{s:faixa('rosa',0,0,400,90),d:'O rosa tem 90 de altura.'},
+  {s:faixa('azul',0,190,400,280),d:'Deixe 100 de branco e pinte o azul.'}]},
+ {n:'Minas Gerais',w:300,h:210,t:'#ed1c24',br:1,k:{vermelho:'#ed1c24'},e:['mg_',86,42.2,126,110.8,'A frase'],p:[{s:'c.vermelho ^ 90,57 v ( [3 fd120 lt120 ] )',b:BC,v:{fd:[60,120,200],lt:[60,90,120],rt:[60,90,120]},d:'Um triângulo de lados iguais: 3 voltas de <code>fd</code> e <code>lt</code>.'}]},
+ {n:'Rio de Janeiro',w:300,h:210,t:'#00afef',br:1,k:{azul:'#00afef'},e:['rj_',96.4,32.8,112,142.6,'O brasão'],p:[{s:faixa('azul',0,0,150,105),d:'Quatro partes iguais. Comece por baixo.'},
+  {s:faixa('azul',150,105,300,210),d:'A outra fica no canto oposto.'}]},
+ {n:'São Paulo',w:390,h:260,t:'#c40008',br:1,k:{preto:'#212125',vermelho:'#c40008',branco:'#ffffff',amarelo:'#ffec00'},e:['sp_',42.9,174.72,66.04,66.04,'O mapa do Brasil'],p:[{s:'c.preto [7 ( fd390 lt90 fd20 lt90 fd390 ) rt90 ^ fd20 v rt90 ]',b:BC,v:{fd:[20,60,390],lt:[45,90,144],rt:[45,90,144]},d:'São 13 listras: 7 são pretas. Faça uma e repita com <code>for</code>.'},
+  {s:faixa('vermelho',0,160,150,260),d:'O retângulo vermelho cobre as listras.'},
+  {s:'c.branco ^ 75,210 *80',b:BB,v:{dot:[40,80,120]},d:'O círculo branco recebe o mapa.'},
+  {s:'c.amarelo ^ 6,245 v ( [5 fd29 rt144 ] ) ^ 20,240 *12 ^ 6,185 v ( [5 fd29 rt144 ] ) ^ 20,180 *12 ^ 116,245 v ( [5 fd29 rt144 ] ) ^ 130,240 *12',ok:1},
+  {s:'c.amarelo ^ 116,185 v ( [5 fd29 rt144 ] )',b:BE,v:BEs(14,29,41),d:'Três estrelas estão prontas. Falta a quarta.'},
+  {s:'^ 130,180 *12',b:BD,v:{dot:[6,12,36]},d:'Tape o buraco com <code>dot</code>.'}]},
+ {n:'Santa Catarina',w:330,h:240,t:'#ed1c24',br:1,k:{vermelho:'#ed1c24',verde:'#a6ce39'},e:['sc_',108.9,58.94,113.3,128.7,'O brasão'],p:[{s:faixa('vermelho',0,0,330,80),d:'Três faixas de 80. O branco é o papel.'},
+  {s:faixa('vermelho',0,160,330,240),d:'O vermelho volta em cima.'},
+  {s:'c.verde ^ 30,120 v ( 165,210 300,120 165,30 )',d:'O losango verde tem 4 pontas.'}]},
+ {n:'Paraná',w:300,h:210,t:'#008c43',br:1,k:{verde:'#008c43',branco:'#ffffff'},e:['pr_',76.2,38.76,145.8,124.2,'O céu e os ramos'],p:[{s:faixa('verde',0,0,300,210),d:'Pinte o fundo inteiro.'},
+  {s:'c.branco ^ 0,109 v ( 0,210 101,210 300,101 300,0 199,0 )',d:'A faixa branca desce inclinada. Ela tem 6 pontos.'}]},
+ {n:'Rio Grande do Sul',w:300,h:210,t:'#da251d',br:1,k:{vermelho:'#da251d',verde:'#00923f',amarelo:'#fff500'},e:['rs_',104.8,52.2,90.4,105.6,'O brasão'],p:[{s:faixa('vermelho',0,0,300,210),d:'Pinte tudo de vermelho.'},
+  {s:'c.verde ^ 0,105 v ( 0,210 300,210 )',d:'O verde é um triângulo, em cima.'},
+  {s:'c.amarelo ( 300,105 300,0 )',d:'O amarelo é outro, embaixo.'}]}];
 function movB(t,b,s=1){if(b.c==='goto'||b.c==='home'){const[x,y]=b.n||[0,0];return{x:t.x+(x-t.x)*s,y:t.y+(y-t.y)*s,h:b.c==='home'?s<1?t.h:0:t.h}}
   if(b.c==='circle'){const P=volta(t,b.n,s);return P[P.length-1]}return'fd bk rt lt'.includes(b.c)?move(t,b.c,b.n*s):t}
 // o circle do turtle é um polígono: mesmas contas, mesmos lados
@@ -420,9 +517,11 @@ const LIVRE='*';function quer(f,k,x,y){let q=null,fim=-1;const A=f.areas||(f.are
 const VIZ=[[0,0],...[...Array(8)].map((_,i)=>[2.2*Math.cos(i*Math.PI/4),2.2*Math.sin(i*Math.PI/4)])];
 // pontas finas pedem vizinhos em mais direções
 const VZ=[[0,0],...[1.1,2.2].flatMap(r=>[...Array(24)].map((_,i)=>[r*Math.cos(i*Math.PI/12),r*Math.sin(i*Math.PI/12)]))];
-function amostra(f,k){const p=f.p[k];if(p.am)return p.am;const e=f.w/90,A=[],malha=(x0,y0,X,Y,e,m=1)=>{for(let x=x0+e/2;x<X;x+=e)for(let y=y0+e/2;y<Y;y+=e){const q=quer(f,k,x,y);if(q!==LIVRE&&VIZ.every(v=>quer(f,k,x+v[0]*m,y+v[1]*m)===q))A.push([x,y,q])}};malha(-40,-40,f.w+40,f.h+40,e);
+function amostra(f,k){const p=f.p[k];if(p.am)return p.am;const e=f.w/90,A=[],malha=(x0,y0,X,Y,e,m=1,d=e)=>{for(let x=x0+e/2;x<X;x+=e)for(let y=y0+d/2;y<Y;y+=d){const q=quer(f,k,x,y);if(q!==LIVRE&&VIZ.every(v=>quer(f,k,x+v[0]*m,y+v[1]*m)===q))A.push([x,y,q])}};malha(-40,-40,f.w+40,f.h+40,e);
   // peça pequena (uma estrelinha) ganha uma malha fina em volta dela
-  const Q=p.ops.flatMap(o=>o.t==='f'?o.P:o.t==='d'?[[o.x-o.r,o.y-o.r],[o.x+o.r,o.y+o.r]]:[]);if(Q.length){const m=i=>Math.min(...Q.map(q=>q[i])),M=i=>Math.max(...Q.map(q=>q[i])),g=Math.max(M(0)-m(0),M(1)-m(1));if(g/26<e)malha(m(0)-4,m(1)-4,M(0)+4,M(1)+4,Math.max(.5,g/26),Math.max(.55,Math.min(1,g/40)))}return p.am=A}
+  const Q=p.ops.flatMap(o=>o.t==='f'?o.P:o.t==='d'?[[o.x-o.r,o.y-o.r],[o.x+o.r,o.y+o.r]]:[]);if(Q.length){const m=i=>Math.min(...Q.map(q=>q[i])),M=i=>Math.max(...Q.map(q=>q[i])),g=Math.max(M(0)-m(0),M(1)-m(1));if(g/26<e)malha(m(0)-4,m(1)-4,M(0)+4,M(1)+4,Math.max(.5,g/26),Math.max(.55,Math.min(1,g/40)));
+    // faixa comprida e fina (a linha do Equador): malha apertada só na largura dela
+    else{const w=M(0)-m(0),h=M(1)-m(1);if(Math.min(w,h)<12)h<w?malha(m(0),m(1),M(0),M(1),e,.4,h/8):malha(m(0),m(1),M(0),M(1),w/8,.4,e)}}return p.am=A}
 function confereB(ops,f=F(),k=S.k,antes=S.ops){const T=[...antes,...ops],mal={},cor={};let falta=0;const vale=(o,q)=>o===q||q===null&&o==='branco';
   for(const[x,y,q]of amostra(f,k)){let o=null;for(let i=T.length-1;i>=0;i--)if(cobre(T[i],x,y)){o=T[i];break}if(vale(o?o.cor:null,q))continue;if(o&&i_(o)>=0){mal[o.i]=(mal[o.i]||0)+1;if(q!==null)cor[o.i]=(cor[o.i]||0)+1}else falta++}
   function i_(o){return ops.includes(o)?o.i:-1}
@@ -433,7 +532,7 @@ function confereB(ops,f=F(),k=S.k,antes=S.ops){const T=[...antes,...ops],mal={},
 
 // tinta em 2D: serve para o papel, a miniatura e o tecido
 // os brasões vêm num arquivo à parte, para a página abrir antes; sem ele, a bandeira aparece sem o brasão
-const EMBI={};let embPronto=false;let embV=null;const embOk={then:f=>(embV||(embV=pedeEmb())).then(f)},pedeEmb=()=>new Promise(ok=>{const vem=n=>{const s=document.createElement('script');s.src='partes/brasoes.js';s.onload=()=>{const E=window.BRASOES||{};Promise.all(Object.keys(E).map(c=>{const i=EMBI[c]=new Image();i.src=E[c];return i.decode().catch(()=>{})})).then(ok)};s.onerror=()=>{s.remove();n?setTimeout(vem,1500,n-1):ok()};document.head.append(s)};vem(2)}).then(()=>{embPronto=true});
+const EMBI={},embP=[false,false],embV=[],pac=i=>FASES[i].br?1:0,embOk=k=>embV[k]||(embV[k]=new Promise(ok=>{const vem=n=>{const s=document.createElement('script');s.src=`partes/${k?'brasoes-br':'brasoes'}.js`;s.onload=()=>{const E=window[k?'BRASOES_BR':'BRASOES']||{};Promise.all(Object.keys(E).map(c=>{const i=EMBI[c]=new Image();i.src=E[c];return i.decode().catch(()=>{})})).then(ok)};s.onerror=()=>{s.remove();n?setTimeout(vem,1500,n-1):ok()};document.head.append(s)};vem(2)}).then(()=>{embP[k]=true}));
 function pintaOps(q,ops,X,Y,k,f,lw,vivo){for(const o of ops){q.fillStyle=q.strokeStyle=f.k[o.cor];const s=vivo&&o===vivo.o?vivo.s:1;if(o.t==='l'){if(!lw)continue;q.lineWidth=lw;q.lineCap='round';q.beginPath();q.moveTo(X(o.a[0]),Y(o.a[1]));q.lineTo(X(o.a[2]),Y(o.a[3]));q.stroke()}
    else if(o.t==='d'){q.beginPath();q.arc(X(o.x),Y(o.y),o.r*k*s,0,7);q.fill()}else{q.save();if(s<1){const a=o.P[0],R=Math.max(...o.P.map(p=>Math.hypot(p[0]-a[0],p[1]-a[1])));q.beginPath();q.arc(X(a[0]),Y(a[1]),R*k*s*1.02,0,7);q.clip()}q.beginPath();o.P.forEach((p,i)=>i?q.lineTo(X(p[0]),Y(p[1])):q.moveTo(X(p[0]),Y(p[1])));q.closePath();q.fill('evenodd');q.restore()}}}
 function inteira(f,W,cv=document.createElement('canvas')){const k=W/f.w;cv.width=W;cv.height=Math.round(f.h*k);const q=cv.getContext('2d'),X=x=>x*k,Y=y=>cv.height-y*k;q.fillStyle='#fff';q.fillRect(0,0,W,cv.height);for(const p of f.p)pintaOps(q,p.ops,X,Y,k,f,f.livre?2*k:0);if(f.e&&EMBI[f.e[0]]?.naturalWidth)q.drawImage(EMBI[f.e[0]],X(f.e[1]),Y(f.e[2]+f.e[4]),f.e[3]*k,f.e[4]*k);return cv}
@@ -716,11 +815,11 @@ function acabouQ(){if(QS.est!=='roda')return;const q=FASES[S.f].q[QS.r],c=C.conf
 function segueQ(){if(QS.est!=='certo'||!$('fim').hidden)return;if(QS.r<2){const tec=$('qseg').matches(':focus-visible');QS.r++;prontaQ();zera();dica(QZ.d);pintaQ();C3.fase();if(tec)document.querySelector('[data-q]').focus({preventScroll:true});return}
   const i=S.f;G.est[i]=Math.max(G.est[i]||0,QS.cert||1);guarda();[523,659,784,1047].forEach((f,k)=>tom(f,.2,.1,k*.09));venceu(QS.cert||1,0)}
 
-REPS.forEach(f=>{f.rep=1;f.sol=le(f.s);f.alvo=une(simula(f.sol).segs);FASES.push(f)});EUROPA.forEach(prepara);ASIA.forEach(prepara);ORIENTE.forEach(prepara);OCEANIA.forEach(prepara);AFRICA.forEach(prepara);FASES.push(...QUIZ);
+REPS.forEach(f=>{f.rep=1;f.sol=le(f.s);f.alvo=une(simula(f.sol).segs);FASES.push(f)});EUROPA.forEach(prepara);ASIA.forEach(prepara);ORIENTE.forEach(prepara);OCEANIA.forEach(prepara);AFRICA.forEach(prepara);FASES.push(...QUIZ);BRASIL.forEach(prepara);
 /* ---------- fichas de papel: os 150 desafios impressos viram fases para montar o código e conferir. Índice: -100 é a ficha 1, desafio 1 ---------- */
 const NOVOF={106:'[4 fd40 lt90 fd40 rt90 fd40 rt90 ]',112:'rt90 fd80 lt45 fd40 bk40 rt90 fd40',136:'[4 fd100 lt90 ] fd40 lt90 fd50 rt90 fd20 rt90 fd50'},fichaDe=(n,k=0)=>-100-(n-1)*3-k; // onde o jogo repete o código, a ficha traz outro
 QUIZ.forEach((f,q)=>f.q.forEach((p,k)=>{const v=q*3+k,s=NOVOF[v]||opcoes(p)[0],sol=le(s);FASES[-100-v]={n:'Ficha',ficha:q+1,k,s,sol,alvo:une(simula(sol).segs),b:[...TODOS,'for'],rep:1,mx:MAX,t:['#7b35e3','#1163e6','#c0267e'][k],d:'Monte o código do seu papel. Ele forma esta figura?'}}));
-const ORD=[...Array(158)].map((_,i)=>i<12?i:i<24?i+12:i<74?i+84:i<86?i-62:i-50),tam=g=>g<108?12:10,numDe=i=>FASES[i]?.ficha||(i<108?i%12+1:i-107),grupoDe=i=>FASES[i]?.ficha?108+Math.floor((FASES[i].ficha-1)/10)*10:i<108?Math.floor(i/12)*12:i-(i-108)%10,mx=()=>F().mx||MAX,nu=li=>nl(S.p.slice(0,li+1));
+const ORD=[...Array(185)].map((_,i)=>i<12?i:i<24?i+12:i<74?i+84:i<86?i-62:i<158?i-50:i),REG=[158,165,174,178,182,185],tam=g=>g<108?12:g<158?10:REG[REG.indexOf(g)+1]-g,numDe=i=>FASES[i]?.ficha||(i<108?i%12+1:i<158?i-107:i-grupoDe(i)+1),grupoDe=i=>FASES[i]?.ficha?108+Math.floor((FASES[i].ficha-1)/10)*10:i<108?Math.floor(i/12)*12:i<158?i-(i-108)%10:REG.findLast(g=>g<=i),mx=()=>F().mx||MAX,nu=li=>nl(S.p.slice(0,li+1));
 
 /* ---------- estado ---------- */
 const $=i=>document.getElementById(i),calmo=matchMedia('(prefers-reduced-motion:reduce)').matches,CH='canetei-1';
@@ -964,14 +1063,14 @@ return{retrato,vitrine,fase,muda,festa,mede,proj,bloco,leve,nitido(){fixo=true;n
 /* ---------- início ---------- */
 const proxima=()=>ORD.find(i=>!G.est[i])??0;
 // os mundos: cada um tem grupos de 12 fases; nas bandeiras, cada grupo é um continente
-const MUNDOS=[{n:'Formas',d:'Da linha à estrela',g:[0],f:[4,9,11],c:['#1163e6','#1f73f5','#0c50c4']},{n:'Repetição',d:'Com o bloco for',g:[24],f:[30,34,35],c:['#0b7f8f','#0f91a2','#075f6c']},{n:'Adivinhe',d:'Código ou desenho?',g:[108,118,128,138,148],f:[141,113,-2],c:['#7b35e3','#8544ea','#5a1fb8']},{n:'Bandeiras',d:'Pelo mundo todo',g:[12,36,48,60,72,84,96],f:[49,83,23],c:['#d8371b','#e4482b','#b32810']}];
-const CONT={12:'América do Sul',36:'Europa',48:'Ásia',60:'Oriente Médio',72:'Oceania',84:'África 1',96:'África 2',108:'Passos',118:'Ângulos',128:'Repetição',138:'Padrões',148:'Mestre'},mundoDe=i=>MUNDOS.findIndex(m=>m.g.includes(grupoDe(i))),feitas=a=>FASES.slice(a,a+tam(a)).filter((_,k)=>G.est[a+k]).length;
+const MUNDOS=[{n:'Formas',d:'Da linha à estrela',g:[0],f:[4,9,11],c:['#1163e6','#1f73f5','#0c50c4']},{n:'Repetição',d:'Com o bloco for',g:[24],f:[30,34,35],c:['#0b7f8f','#0f91a2','#075f6c']},{n:'Adivinhe',d:'Código ou desenho?',g:[108,118,128,138,148],f:[141,113,-2],c:['#7b35e3','#8544ea','#5a1fb8']},{n:'Bandeiras',d:'Pelo mundo todo',g:[12,36,48,60,72,84,96],f:[49,83,23],c:['#d8371b','#e4482b','#b32810']},{n:'Brasil',d:'Estados e DF',g:[158,165,174,178,182],f:[181,158,170],c:['#0a8a4c','#0f9d58','#066b39']}];
+const CONT={12:'América do Sul',36:'Europa',48:'Ásia',60:'Oriente Médio',72:'Oceania',84:'África 1',96:'África 2',108:'Passos',118:'Ângulos',128:'Repetição',138:'Padrões',148:'Mestre',158:'Norte',165:'Nordeste',174:'Centro-Oeste',178:'Sudeste',182:'Sul'},mundoDe=i=>MUNDOS.findIndex(m=>m.g.includes(grupoDe(i))),feitas=a=>FASES.slice(a,a+tam(a)).filter((_,k)=>G.est[a+k]).length;
 // os desenhos dos cartões são fotografados um por quadro, para não travar; primeiro os que estão na tela
 // folhas de miniaturas já prontas, uma por grupo; se a folha não vier, o próprio jogo fotografa
 const FOLHAS={},folhaDe=n=>FOLHAS[n]||(FOLHAS[n]=new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=()=>{delete FOLHAS[n];no()};i.src=`partes/${n}.webp`}));
 let vezF=0;function fotos(raiz){const eu=++vezF,L=[...raiz.querySelectorAll('.foto')],capa=raiz.id==='mundos',g=S.g,n=capa?'capas':'c'+g,r=Math.ceil(L.length/4),un=capa||!!FASES[g].band,t=un?r:r*2;
- folhaDe(n).then(()=>{if(eu!==vezF)return;L.forEach((e,k)=>{const y=(k>>2)+(!un&&G.est[g+k]?r:0);e.style.background=`url(partes/${n}.webp) ${k%4/3*100}% ${y/(t-1)*100}%/400% ${t*100}% no-repeat`});if(!capa&&FASES[g].band)embOk.then(()=>{})},()=>eu===vezF&&fotosJa(L,eu))}
-function fotosJa(F_,eu){const uma=()=>{if(eu!==vezF||S.tela==='jogo'||!F_.length)return;const f_=e=>+(e.dataset.i??e.parentNode.dataset.f),P=embPronto?F_:F_.filter(e=>!FASES[f_(e)].e);if(!P.length)return embOk.then(()=>requestAnimationFrame(uma));const e=P.find(e=>{const r=e.getBoundingClientRect();return r.bottom>-60&&r.top<innerHeight+260})||P[0],f=f_(e);F_=F_.filter(x=>x!==e);e.style.backgroundImage=C3.retrato(f,'i'in e.dataset||!!G.est[f],150,134);requestAnimationFrame(uma)};requestAnimationFrame(uma)}
+ folhaDe(n).then(()=>{if(eu!==vezF)return;L.forEach((e,k)=>{const y=(k>>2)+(!un&&G.est[g+k]?r:0);e.style.background=`url(partes/${n}.webp) ${k%4/3*100}% ${y/(t-1||1)*100}%/400% ${t*100}% no-repeat`});if(!capa&&FASES[g].band)embOk(pac(g))},()=>eu===vezF&&fotosJa(L,eu))}
+function fotosJa(F_,eu){const uma=()=>{if(eu!==vezF||S.tela==='jogo'||!F_.length)return;const f_=e=>+(e.dataset.i??e.parentNode.dataset.f),P=F_.filter(e=>!FASES[f_(e)].e||embP[pac(f_(e))]);if(!P.length)return embOk(pac(f_(F_[0]))).then(()=>requestAnimationFrame(uma));const e=P.find(e=>{const r=e.getBoundingClientRect();return r.bottom>-60&&r.top<innerHeight+260})||P[0],f=f_(e);F_=F_.filter(x=>x!==e);e.style.backgroundImage=C3.retrato(f,'i'in e.dataset||!!G.est[f],150,134);requestAnimationFrame(uma)};requestAnimationFrame(uma)}
 function mostra(t){S.tela=t;for(const[id,q]of[['ini','ini'],['mundo','mundo'],['jogo','jogo']])$(id).hidden=q!==t}
 let jaFoi=false; // na primeira vez os botões respondem antes de o 3D ligar
 function inicio(){mostra('ini');const p=proxima(),n=Object.keys(G.est).length;$('jogar').innerHTML=play+(!n||G.est[p]?'Jogar':p<12?'Fase '+(p+1):FASES[p].rep?'Repetição '+(p-23):FASES[p].quiz?'Adivinhe '+(p-107):FASES[p].n);
@@ -979,7 +1078,7 @@ function inicio(){mostra('ini');const p=proxima(),n=Object.keys(G.est).length;$(
 function mundo(k,g){const m=MUNDOS[k],p=proxima();if(!m.g.includes(g))g=m.g.find(a=>feitas(a)<tam(a))??m.g[0];S.m=k;S.g=g;mostra('mundo');const M=$('mundo');M.style.setProperty('--c1',m.c[1]);M.style.setProperty('--c2',m.c[2]);$('mnome').textContent=m.n;
   let s=0;for(let i=g;i<g+tam(g);i++)s+=G.est[i]||0;$('mtot').innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2l3 6.3 6.9.9-5 4.8 1.2 6.8L12 17.7 5.9 21l1.200-6.8-5-4.8 6.9-.9z"/></svg>${s} de ${tam(g)*3}`;$('mtot').hidden=!s;
   $('conts').hidden=m.g.length<2;$('conts').innerHTML=m.g.length<2?'':m.g.map(a=>`<button data-g="${a}" aria-pressed="${a===g}">${CONT[a]}${feitas(a)?`<small>${feitas(a)}/${tam(a)}</small>`:''}</button>`).join('');
-  $('grade').innerHTML=FASES.slice(g,g+tam(g)).map((f,j)=>{const i=g+j;return`<button data-f="${i}" class="${G.est[i]?'feita':i===p?'atual':''}"><span class="foto"></span><span>${numDe(i)}. ${f.n}</span>${estrelas(G.est[i]||0)}</button>`}).join('');$('mnota').textContent=g===12?'A Guiana Francesa é parte da França e usa a bandeira francesa.':g===84||g===96?'A África tem 54 países. Aqui estão 24.':'';const bn_=k===3;$('papel').hidden=!FASES[g].quiz&&!bn_;$('conferir').hidden=$('fichas').hidden=bn_;$('caderno').hidden=$('criar').hidden=!bn_;M.scrollTop=0;fotos($('grade'))}
+  $('grade').innerHTML=FASES.slice(g,g+tam(g)).map((f,j)=>{const i=g+j;return`<button data-f="${i}" class="${G.est[i]?'feita':i===p?'atual':''}"><span class="foto"></span><span>${numDe(i)}. ${f.n}</span>${estrelas(G.est[i]||0)}</button>`}).join('');$('mnota').textContent=g===12?'A Guiana Francesa é parte da França e usa a bandeira francesa.':g===84||g===96?'A África tem 54 países. Aqui estão 24.':'';const bn_=k>2;$('papel').hidden=!FASES[g].quiz&&!bn_;$('conferir').hidden=$('fichas').hidden=bn_;$('caderno').hidden=$('criar').hidden=!bn_;M.scrollTop=0;fotos($('grade'))}
 /* o botão voltar do aparelho faz o mesmo caminho: fase → mundo → abertura */
 const marcaH=(st,troca)=>{try{history[troca?'replaceState':'pushState'](st,'')}catch(e){}},onde=()=>{try{return history.state||{}}catch(e){return{}}};
 const vaiMundo=(k,g)=>{mundo(k,g);marcaH({tela:'mundo',k,g:S.g})};
@@ -990,7 +1089,7 @@ function recua(){mao(true);if($('num').open)$('num').close();const de=S.tela,o=o
     de==='jogo'&&!F().livre?mostraMundoDe(S.f):inicio();return}
   mostraMundoDe(S.f);marcaH({tela:'mundo',k:S.m,g:S.g},true)}
 addEventListener('popstate',e=>{const o=e.state||{};document.querySelectorAll('dialog[open]').forEach(d=>d.close());mao(true);if(o.tela==='jogo'&&(FASES[o.f]))abre(o.f,true);else if(o.tela==='mundo'&&MUNDOS[o.k]){if(S.tela==='jogo'&&!F().livre){mostraMundoDe(S.f);marcaH({tela:'mundo',k:S.m,g:S.g},true)}else mundo(o.k,o.g)}else inicio()});
-function abre(i,quieto){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(!quieto){const o=onde();S.tela==='jogo'?marcaH({tela:'jogo',f:i,de:o.de||'ini'},true):marcaH({tela:'jogo',f:i,de:S.tela})}S.f=i;if(FASES[i].quiz)comecaQ(i);$('jogo').classList.toggle('quiz',!!F().quiz);if(G.est[i]){delete G.prog[i];if(G.feitas)delete G.feitas[i]}const B_=!!F().band;S.num={};S.feitas=B_&&Array.isArray(G.feitas?.[i])?[...G.feitas[i]]:[];if(B_&&!F().livre)monta();if(F().livre){const g=G.livre,P=Array.isArray(g?.partes)?g.partes.filter(p=>Array.isArray(p)&&valida(p)&&p.every(b=>(PL.b.includes(b.c)||b.c==='fim')&&(b.c!=='color'||b.n in MLIVRE.k)&&(b.c!=='goto'||Array.isArray(b.n)))&&nl(p)<=MLIVRE.mx).slice(0,MAXP):[];S.partes=P.length?P:[[]];S.k=Math.max(0,Math.min(g?.k|0,S.partes.length-1));S.p=S.partes[S.k].map(b=>({id:++uid,...b}));montaL()}else if(!F().quiz)S.p=Array.isArray(G.prog[i])&&valida(G.prog[i])?G.prog[i].map(b=>({id:++uid,c:b.c,n:b.n})):B_?comeco():F().ini?le(F().ini).map(b=>({id:++uid,...b})):[];$('jogo').classList.toggle('rep',!!F().rep);S.hist=[];$('jogo').classList.toggle('band',B_);$('meta').hidden=!B_||!!F().livre;$('pronto').hidden=!F().livre;$('jogo').classList.toggle('livre',!!F().livre);if(B_&&!F().livre){$('meta').setAttribute('aria-label','Como fica: '+F().n);embOk.then(()=>{if(S.f===i)inteira(F(),312,$('meta'))})}mostra('jogo');$('fim').hidden=true;$('nome').innerHTML=F().livre?F().n:F().ficha?`<b>${F().ficha}</b> Ficha`:`<b>${numDe(i)}</b> ${F().n}`;
+function abre(i,quieto){document.querySelectorAll('dialog[open]').forEach(d=>d.close());if(!quieto){const o=onde();S.tela==='jogo'?marcaH({tela:'jogo',f:i,de:o.de||'ini'},true):marcaH({tela:'jogo',f:i,de:S.tela})}S.f=i;if(FASES[i].quiz)comecaQ(i);$('jogo').classList.toggle('quiz',!!F().quiz);if(G.est[i]){delete G.prog[i];if(G.feitas)delete G.feitas[i]}const B_=!!F().band;S.num={};S.feitas=B_&&Array.isArray(G.feitas?.[i])?[...G.feitas[i]]:[];if(B_&&!F().livre)monta();if(F().livre){const g=G.livre,P=Array.isArray(g?.partes)?g.partes.filter(p=>Array.isArray(p)&&valida(p)&&p.every(b=>(PL.b.includes(b.c)||b.c==='fim')&&(b.c!=='color'||b.n in MLIVRE.k)&&(b.c!=='goto'||Array.isArray(b.n)))&&nl(p)<=MLIVRE.mx).slice(0,MAXP):[];S.partes=P.length?P:[[]];S.k=Math.max(0,Math.min(g?.k|0,S.partes.length-1));S.p=S.partes[S.k].map(b=>({id:++uid,...b}));montaL()}else if(!F().quiz)S.p=Array.isArray(G.prog[i])&&valida(G.prog[i])?G.prog[i].map(b=>({id:++uid,c:b.c,n:b.n})):B_?comeco():F().ini?le(F().ini).map(b=>({id:++uid,...b})):[];$('jogo').classList.toggle('rep',!!F().rep);S.hist=[];$('jogo').classList.toggle('band',B_);$('meta').hidden=!B_||!!F().livre;$('pronto').hidden=!F().livre;$('jogo').classList.toggle('livre',!!F().livre);if(B_&&!F().livre){$('meta').setAttribute('aria-label','Como fica: '+F().n);embOk(pac(i)).then(()=>{if(S.f===i)inteira(F(),312,$('meta'))})}mostra('jogo');$('fim').hidden=true;$('nome').innerHTML=F().livre?F().n:F().ficha?`<b>${F().ficha}</b> Ficha`:`<b>${numDe(i)}</b> ${F().n}`;
   $('topo').style.setProperty('--ct',tinta(i));$('trilho').innerHTML=F().ficha?'':FASES.map((_,k)=>grupoDe(k)!==grupoDe(i)?'':`<i class="${G.est[k]?'f ':''}${k===i?'a':''}" style="--cor:${tinta(k)}"></i>`).join('');
   zera();paleta();planeja();dica(dicaF());arruma();C3.fase();mao()}
 // ao montar, só a primeira volta; o botão Rodar faz todas
@@ -1051,7 +1150,7 @@ function acabou(){if(F().quiz)return acabouQ();if(S.voltas&&C.conf.i<0)return fa
   if(!C.conf.ok){if(C.conf.i>=0)tom(210,.16,.08);else if(C.lento)dica('Falta um pedaço.');return}
   if(C.ganhou)return;C.ganhou=true;C.giro=null;const n=nl(S.p),m=nl(F().sol),e=n<=m?3:n<=m+3?2:1,i=S.f,eu=C;G.est[i]=Math.max(G.est[i]||0,e);guarda();dica('Canetei!');[523,659,784,1047].forEach((f,k)=>tom(f,.2,.1,k*.09));C3.festa();
   setTimeout(()=>{if(C===eu&&C.ganhou&&S.f===i&&S.tela==='jogo')venceu(e,m)},calmo?300:1700)}
-function venceu(e,m){const fi=F().ficha?F():null,B_=F().band,u=S.f===ORD[ORD.length-1],n=nl(S.p)+(B_?S.feitas.reduce((a,p)=>a+nl(p),0):0);$('fim').innerHTML=`<div class="lin">${estrelas(e)}${fi?'Código certo!':F().n}</div><p>${F().quiz?`Acertou ${QS.cert} de 3 na primeira tentativa.`:e===3?n+(n===1?' linha':' linhas')+' de Python.':`Dá para fazer com ${m} blocos.`}</p><div class="b">${F().quiz?e<3?'<button class="pil claro" id="fden">De novo</button>':'':'<button class="pil claro" id="fcod">Código</button>'}${e<3&&!B_&&!F().quiz?'<button class="pil claro" id="fde">Melhorar</button>':''}<button class="pil azul" id="fpr">${fi?fi.k<2?'Desafio '+(fi.k+2):'Outra ficha':u?'Ver fases':S.f===11?'Repetição':S.f===35?'Adivinhe':S.f===157?'Bandeiras':S.f===23?'Europa':S.f===47?'Ásia':S.f===59?'Oriente Médio':S.f===71?'Oceania':S.f===83?'África':'Próxima'}</button></div>`;
+function venceu(e,m){const fi=F().ficha?F():null,B_=F().band,u=S.f===ORD[ORD.length-1],n=nl(S.p)+(B_?S.feitas.reduce((a,p)=>a+nl(p),0):0);$('fim').innerHTML=`<div class="lin">${estrelas(e)}${fi?'Código certo!':F().n}</div><p>${F().quiz?`Acertou ${QS.cert} de 3 na primeira tentativa.`:e===3?n+(n===1?' linha':' linhas')+' de Python.':`Dá para fazer com ${m} blocos.`}</p><div class="b">${F().quiz?e<3?'<button class="pil claro" id="fden">De novo</button>':'':'<button class="pil claro" id="fcod">Código</button>'}${e<3&&!B_&&!F().quiz?'<button class="pil claro" id="fde">Melhorar</button>':''}<button class="pil azul" id="fpr">${fi?fi.k<2?'Desafio '+(fi.k+2):'Outra ficha':u?'Ver fases':S.f===11?'Repetição':S.f===35?'Adivinhe':S.f===157?'Bandeiras':S.f===23?'Europa':S.f===47?'Ásia':S.f===59?'Oriente Médio':S.f===71?'Oceania':S.f===83?'África':S.f===107?'Brasil':S.f===164?'Nordeste':S.f===173?'Centro-Oeste':S.f===177?'Sudeste':S.f===181?'Sul':'Próxima'}</button></div>`;
   $('fim').hidden=false;if(!calmo){$('fim').animate([{transform:'translateY(40px)',opacity:0},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'});$('fim').querySelectorAll('.est svg').forEach((s,i)=>s.animate([{transform:'scale(0) rotate(-60deg)'},{transform:'scale(1.35)',offset:.65},{transform:'none'}],{duration:420,delay:150+i*150,fill:'backwards'}))}
   $('fim').focus({preventScroll:true});if($('fcod'))$('fcod').onclick=abreCod;if($('fden'))$('fden').onclick=()=>abre(S.f,true);if($('fde'))$('fde').onclick=()=>{$('fim').hidden=true;dica(`Tente com ${m} blocos.`)};$('fpr').onclick=()=>fi?fi.k<2?abre(fichaDe(fi.ficha,fi.k+1)):(recua(),setTimeout(abreFichas,60)):u?recua():abre(ORD[ORD.indexOf(S.f)+1])}
 
@@ -1115,7 +1214,7 @@ $('desfaz').onclick=()=>{const h=S.hist.pop();if(!h)return;S.p=JSON.parse(h);tom
 $('rodar').onclick=()=>{planeja(true);dica(dicaF());C.feito=[];C.segs=[];C.vivo=null;C.giro=null;C.pulo={de:{...C.T},pa:{x:0,y:0,h:0},t:0};C.i=0;C.t=0;C.lento=true;C.ganhou=false;C.D=0;C.vivos=[];C.tinge=null;C.suja=true;C.up=false;C.cor=S.cor;if(F().band)C.sim=simB([],S.cor,S.z);julga();arruma();C3.muda()};
 const ro=new ResizeObserver(()=>{if(S.tela==='jogo'){arruma();veste()}C3.mede()});for(const z of['plano','vit','prog'])ro.observe($(z));
 
-window.__jogo={fichaDe,passo:desenha,opcoes,QS,QZ,escolheQ,MUNDOS,mundo,vaiMundo,recua,inicio,mx,MLIVRE,abreParte,ORD,plano,nl,REPS,leB,simB,confereB,monta,PT,inteira,S,G,FASES,simula,confere,le,texto,abre,poe,C:()=>C,C3,proj:C3.proj};
+window.__jogo={tam,fichaDe,passo:desenha,opcoes,QS,QZ,escolheQ,MUNDOS,mundo,vaiMundo,recua,inicio,mx,MLIVRE,abreParte,ORD,plano,nl,REPS,leB,simB,confereB,monta,PT,inteira,S,G,FASES,simula,confere,le,texto,abre,poe,C:()=>C,C3,proj:C3.proj};
 try{window.claude?.hot?.snapshot(()=>({f:S.f,tela:S.tela,m:S.m,g:S.g}))}catch(e){}
 // o QR da ficha abre o endereço com #f e o número
 const fichaH=()=>{const m=/^#f(\d{1,2})$/.exec(location.hash),n=m?+m[1]:0;if(m)try{history.replaceState(history.state,'',location.pathname+location.search)}catch(e){}return n>=1&&n<=50?fichaDe(n):0};addEventListener('hashchange',()=>{const n=fichaH();if(n)abre(n)});

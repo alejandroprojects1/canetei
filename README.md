@@ -11,7 +11,7 @@ Nas bandeiras entram `t.goto(x, y)`, `t.home()`, `t.pu()`, `t.pd()`, `t.color()`
 
 ## Como jogar
 
-1. Escolha um mundo: **Formas**, **Repetição**, **Adivinhe** ou **Bandeiras**. Nas bandeiras, escolha também o continente. Depois, escolha a fase.
+1. Escolha um mundo: **Formas**, **Repetição**, **Adivinhe**, **Bandeiras** ou **Brasil**. Nas bandeiras, escolha também o continente ou a região. Depois, escolha a fase.
 2. Arraste os blocos para a área de código, à direita. Tocar no bloco também coloca.
 3. A caneta risca na hora. Toque num bloco do programa para mudar o número, repetir ou tirar.
 4. Traço fora do desenho fica vermelho, e a linha com problema é marcada.
@@ -59,13 +59,21 @@ São 84: 24 da África, em duas partes, e 12 de cada um dos outros grupos: Amér
 
 Desenhos dos brasões: pacote `svg-country-flags`, feito com arquivos do Wikimedia Commons.
 
+## Brasil
+
+As bandeiras dos 26 estados e do Distrito Federal, em 5 regiões. Em cada região, a ordem vai da mais simples à mais longa.
+
+- Piauí, Goiás e São Paulo usam o `for` nas listras. Minas Gerais usa o `for` no triângulo.
+- Brasões, frases, o Sol do Tocantins, o arco-íris de Pernambuco e as estrelas do Amazonas aparecem no fim. Eles não entram no código.
+- Medidas e cores seguem os arquivos do Wikimedia Commons, em domínio público, reunidos no pacote `flags-brasil`. As medidas foram arredondadas.
+
 ## Arquivos
 
 - `index.html`: o jogo.
 - `partes/`: three.js, letras e brasões das bandeiras. O jogo não busca nada em outros sites. Se faltar o three.js, tenta o cdnjs; se faltar o resto, abre com letra comum e sem os brasões.
 - `testes/jogo.js`: conferência, arrastar com dedo e mouse e telas (Playwright).
 - `testes/bandeiras.js`: o mesmo para as bandeiras.
-- `testes/bandeiras.py`: roda o código das 84 bandeiras no `turtle` e compara as cores na tela.
+- `testes/bandeiras.py`: roda o código das 111 bandeiras no `turtle` e compara as cores na tela.
 - `testes/repetir.js`: o mesmo para o `for`. Gera `repetir.json`, que o `contas.py` também confere.
 - `testes/adivinhe.js`: as 150 perguntas. Gera `adivinhe.json`, que o `contas.py` também confere.
 - `testes/livre.js`: o modo livre. Gera `livre.json`, que o `bandeiras.py` também confere.
@@ -77,13 +85,13 @@ Para testar: `THREE=caminho/three.min.js node testes/jogo.js /tmp` e depois `xvf
 
 ## Cada Bandeira, um Mundo
 
-`fichas/canetei-cada-bandeira-um-mundo.pdf` é um caderno de 12 páginas, com capa em vetor e campos para digitar ou escrever à mão. O percurso tem três etapas:
+`fichas/canetei-cada-bandeira-um-mundo.pdf` é um caderno de 14 páginas, com capa em vetor e campos para digitar ou escrever à mão. O percurso tem três etapas:
 
-1. Escolher uma das 84 bandeiras e desenhá-la no Canetei.
+1. Escolher uma bandeira, entre 27 do Brasil e 84 de países, e desenhá-la no Canetei.
 2. Passar o código para o caderno. Quando ele é longo, a janela Python copia 60 linhas por vez, uma parte para cada quadro.
 3. Criar a própria bandeira no Modo livre.
 
-No mundo Bandeiras, os botões **Caderno em PDF** e **Criar a minha bandeira** levam a cada etapa. Teste: `testes/caderno.js`.
+Nos mundos Bandeiras e Brasil, os botões **Caderno em PDF** e **Criar a minha bandeira** levam a cada etapa. Teste: `testes/caderno.js`.
 
 ## Fichas para imprimir
 

@@ -7,7 +7,7 @@ const abre=async o=>{const c=await b.newContext(o),p=await c.newPage();p.on('pag
 // vai direto a uma pergunta
 const vai=(p,f,r)=>p.evaluate(([f,r])=>{const J=__jogo;J.abre(f);for(let k=0;k<r;k++){J.QS.est='certo';document.getElementById('qseg').onclick()}},[f,r]);
 const terminou=p=>p.waitForFunction(()=>__jogo.QS.est!=='roda',null,{timeout:40000}),qual=(p,v)=>p.evaluate(v=>__jogo.QS.ops.findIndex(o=>o.certo===v&&!o.x),v);
-if(!so||so==='contas'){const[c,p]=await abre({});const r=await p.evaluate(()=>{const J=__jogo,e=[],C=[],F=J.FASES.slice(108,158);if(J.FASES.length!==158||F.some(f=>!f.quiz||f.q.length!==3))e.push('50 fases com 3 perguntas');
+if(!so||so==='contas'){const[c,p]=await abre({});const r=await p.evaluate(()=>{const J=__jogo,e=[],C=[],F=J.FASES.slice(108,158);if(J.FASES.length!==185||F.some(f=>!f.quiz||f.q.length!==3))e.push('50 fases com 3 perguntas');
   F.forEach((f,i)=>f.q.forEach((q,k)=>{const nome=`${i+1}.${k+1}`,O=J.opcoes(q).map(s=>({s,p:J.le(s),g:J.simula(J.le(s)).segs}));if(O.length!==(q.t==='c'?3:4))e.push(nome+' número de opções');if(!q.d)e.push(nome+' sem explicação');
    // duas opções com o mesmo desenho deixariam a pergunta sem resposta única
    O.forEach((a,x)=>O.forEach((b,y)=>{if(x!==y&&J.confere(a.g,b.g).ok)e.push(`${nome}: ${a.s} e ${b.s} fazem o mesmo desenho`)}));

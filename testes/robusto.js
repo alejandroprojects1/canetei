@@ -3,7 +3,7 @@ const {chromium}=require('playwright'),path=require('path');let bad=0,n=0;const 
 const ok=(c,t)=>{n++;if(!c){bad++;console.log('FALHOU',t)}};
 const LL=['{"est":null}','{"est":{"0":9,"1":"x","999":3}}','{"num":null}','{"num":{"fd":"a"}}','{"prog":null}','{"prog":{"0":[{"c":"zz","n":1}]}}','{"prog":{"0":[null]}}','{"feitas":{"12":[5]}}','{"feitas":3}','{"livre":{"partes":[null]}}','[]','x'];
 (async()=>{const b=await chromium.launch({args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-const abre=async(o={},antes)=>{const c=await b.newContext({viewport:{width:390,height:740},...o}),p=await c.newPage();p.on('pageerror',e=>ok(0,e.stack.split('\n').slice(0,5).join(' < ')+(p.log?' depois de '+p.log.slice(-10).join(' | '):'')));if(antes)await antes(p);await p.goto(URL,{waitUntil:'commit'});await p.waitForFunction(()=>window.__jogo&&document.querySelectorAll('.mundo').length===4,null,{timeout:30000}).catch(()=>ok(0,'não abriu'));return[c,p]};
+const abre=async(o={},antes)=>{const c=await b.newContext({viewport:{width:390,height:740},...o}),p=await c.newPage();p.on('pageerror',e=>ok(0,e.stack.split('\n').slice(0,5).join(' < ')+(p.log?' depois de '+p.log.slice(-10).join(' | '):'')));if(antes)await antes(p);await p.goto(URL,{waitUntil:'commit'});await p.waitForFunction(()=>window.__jogo&&document.querySelectorAll('.mundo').length===5,null,{timeout:30000}).catch(()=>ok(0,'não abriu'));return[c,p]};
 
 // progresso danificado: o jogo abre e aproveita o que presta
 if(!so||so==='memoria'){
@@ -31,7 +31,7 @@ if(!so||so==='grafico'){const[c,p]=await abre();
 if(!so||so==='macaco'){const sem=+process.argv[4]||1,T=[[390,740],[740,390],[1100,760],[320,568]],log=[];let s=sem*7919,k=0;const r=k=>{s=(s*1103515245+12345)%2147483648;return Math.floor(s/65536)%k};
  const[c,p]=await abre({viewport:{width:T[sem%4][0],height:T[sem%4][1]}});p.log=log;await p.evaluate(()=>{__jogo.C3.leve.on=true});const fim=Date.now()+40000;
  while(Date.now()<fim&&bad<4){k++;const q=r(20);try{
-  if(q===0){const f=[r(158),r(50)+108,-1][r(3)];log.push('abre '+f);await p.evaluate(f=>__jogo.abre(f),f)}
+  if(q===0){const f=[r(185),r(50)+108,-1][r(3)];log.push('abre '+f);await p.evaluate(f=>__jogo.abre(f),f)}
   else if(q===1){log.push('voltar');await p.evaluate(()=>{if((history.state||{}).tela!=='ini')history.back()})}
   else if(q===2){log.push('esc');await p.keyboard.press('Escape')}
   else if(q<6){const L=await p.$$('#paleta [data-c],.bl'),A=await p.$('#prog');if(L.length&&A){const x=await L[r(L.length)].boundingBox(),y=await A.boundingBox();if(x&&y){log.push('arrasta');await p.mouse.move(x.x+x.width/2,x.y+x.height/2);await p.mouse.down();await p.mouse.move(y.x+r(Math.ceil(y.width)),y.y+r(Math.ceil(y.height)),{steps:3});if(!r(6))await p.mouse.move(5,5,{steps:2});await p.mouse.up()}}}
